@@ -76,4 +76,4 @@ three languages.
 
 Run [the churn study](churn.md) separately to measure a busy neighbor.
 The [paired example](paired.md) requires a checkout of the companion
-file-transfer repository. It exercises all nine server combinations.
+resumable-file-transfer repository. It exercises all nine server combinations.

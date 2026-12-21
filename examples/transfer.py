@@ -123,8 +123,8 @@ def main():
     parser.add_argument(
         "--file-transfer",
         type=Path,
-        default=ROOT.parent / "file-transfer",
-        help="trusted file-transfer checkout with all three servers built",
+        default=ROOT.parent / "resumable-file-transfer",
+        help="trusted resumable-file-transfer checkout with all three servers built",
     )
     files = parser.parse_args().file_transfer.resolve()
     indexes = binaries(ROOT)

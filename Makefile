@@ -92,7 +92,7 @@ bench: ports
 
 verify: test compare mutations sanitize race
 
-FILE_TRANSFER ?= ../file-transfer
+FILE_TRANSFER ?= ../resumable-file-transfer
 .PHONY: paired
 paired: ports
 	$(PYTHON) -B examples/transfer.py --file-transfer "$(FILE_TRANSFER)"

@@ -8,13 +8,13 @@ SHA-256 digest and the bytes on disk.
 
 ## Run both services
 
-Use trusted local checkouts of `peer-directory` and `file-transfer`. The
-example loads the Python client and runs the compiled servers from each
-checkout. With the projects side by side, run these commands from
-`peer-directory`.
+Clone [resumable-file-transfer](https://github.com/salmad3/resumable-file-transfer)
+beside `peer-directory`. Use checkouts you trust because the example loads
+both Python clients and starts the compiled servers. Run these commands
+from `peer-directory`.
 
 ```sh
-make -C ../file-transfer ports
+make -C ../resumable-file-transfer ports
 make paired
 ```
 
@@ -22,8 +22,8 @@ For a different location, set `FILE_TRANSFER` to the path of the other
 checkout.
 
 ```sh
-make -C /path/to/file-transfer ports
-make paired FILE_TRANSFER=/path/to/file-transfer
+make -C /path/to/resumable-file-transfer ports
+make paired FILE_TRANSFER=/path/to/resumable-file-transfer
 ```
 
 Each pairing starts fresh processes on temporary loopback ports. The
