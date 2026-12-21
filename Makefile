@@ -117,7 +117,7 @@ sanitize-clock: | build
 	./build/clock-sanitize
 
 # Cluster binaries have no local storage fallback.
-.PHONY: ha go-ha rust-ha
+.PHONY: ha go-ha rust-ha verify-ha
 ha: c-ha go-ha rust-ha
 
 go-ha: build/go-server-ha
@@ -128,6 +128,18 @@ rust-ha: build/rust-server-ha
 build/rust-server-ha: $(wildcard rust/src/*.rs) rust/Cargo.toml rust/Cargo.lock Makefile | build
 	cd rust && cargo build --release --locked --features postgres --target-dir ../build/ha-target
 	cp build/ha-target/release/server $@
+
+HA_ARGS ?= --seconds 5 --rate 30
+verify-ha: ha
+	cd go && go vet -tags postgres ./... && go test -race -tags postgres ./...
+	cd rust && cargo clippy --locked --features postgres --all-targets -- -D warnings
+	cd rust && cargo test --locked --features postgres
+	$(PYTHON) -B -m unittest discover -s ops -v
+	$(PYTHON) -B -m unittest discover -s bench -v
+	promtool check rules ops/alerts.yml
+	cd ops && promtool test rules alerts.test.yml
+	$(PYTHON) -B tests/postgres_contract.py
+	$(PYTHON) -B cluster/exercise.py $(HA_ARGS)
 
 .PHONY: instrument-ha
 instrument-ha: | build
