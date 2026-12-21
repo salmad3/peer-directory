@@ -4,7 +4,7 @@ import ipaddress
 import re
 from dataclasses import dataclass
 
-from .transport import ProtocolError, Transport
+from .transport import ProtocolError, Transport, WriteReplyError
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ def check_ttl(ttl_ms: int) -> None:
 def check_endpoint(ip: str, port: int) -> None:
     if str(ipaddress.IPv4Address(ip)) != ip:
         raise ValueError("expected a dotted decimal IPv4 address")
-    if not isinstance(port, int) or not 1 <= port <= 65535:
+    if type(port) is not int or not 1 <= port <= 65535:
         raise ValueError("expected a port between 1 and 65535")
 
 
@@ -45,7 +45,7 @@ class Client(Transport):
         header = self._request(f"CLAIM {name} {ip} {port} {ttl_ms}")
         match = re.fullmatch(r"OK LEASE ([a-f0-9]{32})", header)
         if not match:
-            raise ProtocolError("invalid lease reply")
+            raise WriteReplyError("invalid lease reply")
         return match[1]
 
     def lookup(self, name: str) -> Endpoint:
@@ -68,10 +68,10 @@ class Client(Transport):
         check_lease(lease)
         check_ttl(ttl_ms)
         if self._request(f"RENEW {name} {lease} {ttl_ms}") != "OK":
-            raise ProtocolError("invalid renewal reply")
+            raise WriteReplyError("invalid renewal reply")
 
     def drop(self, name: str, lease: str) -> None:
         check_name(name)
         check_lease(lease)
         if self._request(f"DROP {name} {lease}") != "OK":
-            raise ProtocolError("invalid withdrawal reply")
+            raise WriteReplyError("invalid withdrawal reply")

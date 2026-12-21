@@ -4,6 +4,10 @@ A publisher claims a name and keeps the returned lease ID. Readers look
 up the name to get its IPv4 address, port and remaining lifetime.
 Only the issuing principal with the current ID can renew or drop a lease.
 
+For two TLS endpoints, configure a [fallback route](client-failover.md).
+The client can repeat a read through the other route. Once it begins
+sending a mutation, the caller must resolve any uncertainty.
+
 Run the commands at the repository root with Python 3.10 or newer.
 Replace `7001` with the port in the server's `READY` line. The token
 file holds the original 64 lowercase hex digits, with an optional final
@@ -34,7 +38,7 @@ publisher can wait for expiration and claim again. A server restart
 clears every lease. After a `MISSING` or `STALE` response, discard the old
 ID. A new publisher may already hold the name.
 
-The client never retries a mutation automatically. If a renewal reply
+The client never resends a submitted mutation. If a renewal reply
 is lost, check the remaining time. A second renewal starts a new interval
 at the server. A delayed drop can still withdraw that renewed lease.
 
