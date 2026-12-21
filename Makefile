@@ -116,7 +116,15 @@ sanitize-clock: | build
 		-fno-sanitize-recover=all tests/directory_clock.c $(LDFLAGS) $(CRYPTO) -o build/clock-sanitize
 	./build/clock-sanitize
 
-.PHONY: go-ha
+# Cluster binaries have no local storage fallback.
+.PHONY: ha go-ha rust-ha
+ha: c-ha go-ha rust-ha
+
 go-ha: build/go-server-ha
 build/go-server-ha: $(wildcard go/*.go) go/go.mod go/go.sum Makefile | build
 	cd go && go build -mod=readonly -tags postgres -trimpath -o ../$@ .
+
+rust-ha: build/rust-server-ha
+build/rust-server-ha: $(wildcard rust/src/*.rs) rust/Cargo.toml rust/Cargo.lock Makefile | build
+	cd rust && cargo build --release --locked --features postgres --target-dir ../build/ha-target
+	cp build/ha-target/release/server $@

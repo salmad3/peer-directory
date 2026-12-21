@@ -101,6 +101,8 @@ impl Pending {
             socket: self.socket,
             deadline: self.deadline,
             tenant: id.tenant,
+            #[cfg(feature = "postgres")]
+            tenant_name: id.tenant_name.clone(),
             principal: id.principal.clone(),
         }
     }
@@ -108,6 +110,8 @@ impl Pending {
 
 pub(crate) struct Request {
     pub(crate) tenant: usize,
+    #[cfg(feature = "postgres")]
+    pub(crate) tenant_name: String,
     pub(crate) principal: String,
     pub(crate) deadline: Instant,
     pub(crate) socket: TcpStream,

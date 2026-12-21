@@ -9,7 +9,13 @@ use std::{
 };
 use subtle::ConstantTimeEq;
 
-pub(crate) struct Service {
+pub(crate) enum Service {
+    Local(Local),
+    #[cfg(feature = "postgres")]
+    Replicated(Box<crate::postgres::Database>),
+}
+
+pub(crate) struct Local {
     tenants: Vec<Mutex<Directory>>,
     limit: usize,
 }
@@ -160,7 +166,7 @@ impl Directory {
     }
 }
 
-impl Service {
+impl Local {
     pub(crate) fn new(_root: &Path, tenants: usize, limit: usize) -> io::Result<Self> {
         if tenants == 0 || !(1..=4096).contains(&limit) {
             return Err(io::Error::new(
@@ -173,19 +179,41 @@ impl Service {
             limit,
         })
     }
+}
+
+impl Service {
+    pub(crate) fn new(root: &Path, tenants: usize, limit: usize) -> io::Result<Self> {
+        // The binary and the explicit store selection must agree. A missing
+        // database must never send a clustered worker back to local storage.
+        let cluster = root.as_os_str() == "@postgres";
+        if cluster != cfg!(feature = "postgres") {
+            return Err(io::ErrorKind::InvalidInput.into());
+        }
+        #[cfg(feature = "postgres")]
+        if cluster {
+            let db = crate::postgres::Database::new(limit)?;
+            return Ok(Self::Replicated(Box::new(db)));
+        }
+        Local::new(root, tenants, limit).map(Self::Local)
+    }
 
     pub(crate) fn handle(&self, r: &mut Request, args: &[&str]) -> io::Result<()> {
         let (key, op) = match prepare(args) {
             Ok(pair) => pair,
             Err(line) => return r.reply(line),
         };
-        let line = match self.tenants[r.tenant].lock() {
+        let local = match self {
+            Self::Local(local) => local,
+            #[cfg(feature = "postgres")]
+            Self::Replicated(db) => return db.apply(r, args, &[]),
+        };
+        let line = match local.tenants[r.tenant].lock() {
             Ok(mut table) => {
                 let now = Instant::now();
                 if now >= r.deadline {
                     return Ok(());
                 }
-                table.apply(key, &r.principal, op, self.limit, now)
+                table.apply(key, &r.principal, op, local.limit, now)
             }
             Err(_) => "ERR IO".into(),
         };
@@ -196,6 +224,19 @@ impl Service {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn refuses_a_store_that_does_not_match_the_build() {
+        let other = if cfg!(feature = "postgres") {
+            "."
+        } else {
+            "@postgres"
+        };
+        assert!(matches!(
+            Service::new(Path::new(other), 1, 1),
+            Err(e) if e.kind() == io::ErrorKind::InvalidInput
+        ));
+    }
 
     #[test]
     fn shorter_renewal_reclaims_the_slot_at_its_new_deadline() {
