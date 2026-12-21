@@ -115,3 +115,8 @@ sanitize-clock: | build
 	$(CC) $(CPPFLAGS) $(STRICT) -O1 -g -fno-omit-frame-pointer -fsanitize=$(SANITIZERS) \
 		-fno-sanitize-recover=all tests/directory_clock.c $(LDFLAGS) $(CRYPTO) -o build/clock-sanitize
 	./build/clock-sanitize
+
+.PHONY: go-ha
+go-ha: build/go-server-ha
+build/go-server-ha: $(wildcard go/*.go) go/go.mod go/go.sum Makefile | build
+	cd go && go build -mod=readonly -tags postgres -trimpath -o ../$@ .
