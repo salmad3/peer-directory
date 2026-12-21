@@ -52,6 +52,14 @@ local Rust toolchain.
 Store live data outside `build/` because `make clean` removes that
 directory. Cargo keeps its own cache under `rust/target/`.
 
+## When a reply disappears
+
+The [TLS test](../tests/edge.py) also starts a one-shot TLS listener.
+It forwards a claim to the real directory, waits for success and
+closes the connection without returning the reply. The CLI must exit with
+recovery advice. A separate request through NGINX confirms that the
+listing is live.
+
 ## Check the boundaries
 
 With a limit of 256 descriptors, each child server can hold 64 incomplete
