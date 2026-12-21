@@ -51,6 +51,7 @@ build/go-server: $(wildcard go/*.go) go/go.mod Makefile | build
 	cd go && go build -trimpath -o ../$@ .
 
 test-go: go
+	cd go && test -z "$$(gofmt -l .)"
 	cd go && go vet ./... && go test ./...
 	SERVER=build/go-server $(TEST)
 
@@ -61,7 +62,7 @@ race: | build
 .PHONY: rust test-rust
 rust: build/rust-server
 build/rust-server: $(wildcard rust/src/*.rs) rust/Cargo.toml rust/Cargo.lock Makefile | build
-	cd rust && cargo build --release --locked
+	cd rust && cargo build --release --locked --target-dir target
 	cp rust/target/release/server $@
 
 test-rust: rust
