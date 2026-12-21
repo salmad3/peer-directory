@@ -53,8 +53,9 @@ only to live leases. A failed owner or ID check returns `ERR STALE`.
 
 If the claim reply is lost, a lookup cannot recover its ID. Wait for the
 lease to expire before trying again. Choose the initial lifetime with
-this failure in mind. Renew well ahead of expiry because the reply gives
-the remaining time at the server, rounded up to the next millisecond.
+this failure in mind. Renew well ahead of expiry. A successful
+`RENEW` returns `OK`. Only `LOOKUP` reports the time remaining at the
+server, rounded up to the next millisecond.
 The endpoint may disappear before a reader connects. Treat it as
 publisher-supplied data and check it against local routing policy.
 

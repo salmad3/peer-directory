@@ -7,8 +7,8 @@ show which commits passed the [CI checks](../.github/workflows/verify.yml).
 
 ## Build from a fresh checkout
 
-Use macOS or Linux with IPv4 loopback. The server needs a soft descriptor
-limit of at least 256. For the full burst trial, use 4096 or higher.
+Use macOS or Linux with IPv4 loopback. The server needs an effective
+soft descriptor limit of at least 256. For the full burst trial, use 4096 or higher.
 The local measurements used macOS 27.3 on Apple silicon. CI runs on
 Ubuntu 24.04.
 
@@ -72,6 +72,11 @@ It checks expiry on the exact nanosecond and compares transitions with
 a separate table model. The [socket tests](../tests/test_directory.py)
 exercise live clocks, competing owners and stale operations in all
 three languages.
+
+The [handoff test](../tests/test_handoffs.py) races renewals, withdrawals,
+claims and a lookup. It looks for a serial order that explains every
+reply and the final listing. Calls that ended before another began must
+come first. A control case checks that an impossible history fails.
 
 Run [the churn study](churn.md) separately to measure a busy neighbor.
 The [paired example](paired.md) exercises all nine server combinations
