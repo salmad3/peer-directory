@@ -1,4 +1,5 @@
 #include "directory_table.h"
+#include "postgres.h"
 #include "service.h"
 
 #include <arpa/inet.h>
@@ -144,6 +145,10 @@ void service_handle(Request *r) {
         reply(r, "ERR BAD");
         return;
     }
+#ifdef WITH_POSTGRES
+    postgres_execute(r, NULL, 0);
+    return;
+#endif
     if (cmd.action == CREATE) {
         unsigned char random[16];
         if (RAND_bytes(random, sizeof random) != 1) {
