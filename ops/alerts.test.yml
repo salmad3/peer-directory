@@ -1,0 +1,123 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 15s
+
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="peer-directory-probes",instance="monitor"}'
+        values: '1+0x5 0+0x3'
+      - series: 'up{job="peer-directory-proxy",instance="edge"}'
+        values: '1+0x9'
+      - series: 'haproxy_backend_active_servers{job="peer-directory-proxy",instance="edge",proxy="peer_directory"}'
+        values: '2+0x5 0+0x3'
+      - series: 'peer_directory_backend_ready{job="peer-directory-probes",instance="monitor",backend="go"}'
+        values: '0+0x9'
+      - series: 'peer_directory_backend_ready{job="peer-directory-probes",instance="monitor",backend="c"}'
+        values: '1+0x5 0+0x3'
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: PeerDirectoryBackendUnavailable
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: PeerDirectoryBackendUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-probes
+              instance: monitor
+              backend: go
+              severity: warning
+            exp_annotations:
+              summary: "The go server is failing authenticated probes."
+      - eval_time: 2m
+        alertname: PeerDirectoryBackendUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: PeerDirectoryNoRoute
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-proxy
+              instance: edge
+              proxy: peer_directory
+              severity: critical
+            exp_annotations:
+              summary: "HAProxy has no available peer directory server."
+      - eval_time: 2m
+        alertname: PeerDirectoryMonitorUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-probes
+              instance: monitor
+              severity: critical
+            exp_annotations:
+              summary: "Check the peer-directory-probes scrape target and its supervisor."
+
+  - interval: 15s
+    input_series:
+      - series: 'up{job="peer-directory-database",instance="writer"}'
+        values: '1+0x9'
+      - series: 'peer_directory_postgres_up{job="peer-directory-database",instance="writer"}'
+        values: '1+0x5 0+0x3'
+      - series: 'peer_directory_postgres_collected_timestamp_seconds{job="peer-directory-database",instance="writer"}'
+        values: '0+0x5 90+15x3'
+      - series: 'peer_directory_postgres_synchronous_standbys{job="peer-directory-database",instance="writer"}'
+        values: '1 0+0x3 1+0x2'
+      - series: 'peer_directory_postgres_connection_headroom{job="peer-directory-database",instance="writer"}'
+        values: '3+0x5'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: PeerDirectoryDatabaseStatsUnavailable
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: PeerDirectoryDatabaseStatsUnavailable
+        exp_alerts: &unavailable
+          - exp_labels:
+              job: peer-directory-database
+              instance: writer
+              severity: critical
+            exp_annotations:
+              summary: "Check the peer directory database observer and textfile collector."
+      - eval_time: 2m
+        alertname: PeerDirectoryDatabaseStatsUnavailable
+        exp_alerts: *unavailable
+      - eval_time: 45s
+        alertname: PeerDirectoryReplicationUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-database
+              instance: writer
+              severity: critical
+            exp_annotations:
+              summary: "The peer directory writer lacks a primary or synchronous standby."
+      - eval_time: 1m
+        alertname: PeerDirectoryDatabaseCapacity
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-database
+              instance: writer
+              severity: warning
+            exp_annotations:
+              summary: "Fewer than ten unreserved peer directory database connections remain."
+
+  - interval: 15s
+    input_series:
+      - series: 'peer_directory_postgres_sync_waiters{job="peer-directory-database",instance="writer"}'
+        values: '1+0x4'
+      - series: 'peer_directory_postgres_replay_backlog_bytes{job="peer-directory-database",instance="writer"}'
+        values: '0 100 200 300 0'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: PeerDirectoryReplayBacklog
+        exp_alerts: []
+      - eval_time: 45s
+        alertname: PeerDirectoryReplayBacklog
+        exp_alerts:
+          - exp_labels:
+              job: peer-directory-database
+              instance: writer
+              severity: warning
+            exp_annotations:
+              summary: "Synchronous commits are waiting while the peer directory standby is behind."
+      - eval_time: 1m
+        alertname: PeerDirectoryReplayBacklog
+        exp_alerts: []

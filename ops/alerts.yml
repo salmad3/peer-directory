@@ -1,0 +1,74 @@
+groups:
+  - name: peer-directory
+    interval: 15s
+    rules:
+      - alert: PeerDirectoryMonitorUnavailable
+        expr: |
+          up{job=~"peer-directory-(probes|proxy)"} == 0
+          or absent(up{job="peer-directory-probes"})
+          or absent(up{job="peer-directory-proxy"})
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Check the {{ $labels.job }} scrape target and its supervisor."
+
+      - alert: PeerDirectoryNoRoute
+        expr: haproxy_backend_active_servers{job="peer-directory-proxy",proxy="peer_directory"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "HAProxy has no available peer directory server."
+
+      - alert: PeerDirectoryBackendUnavailable
+        expr: |
+          peer_directory_backend_ready{job="peer-directory-probes"} == 0
+          and on (job, instance)
+          max by (job, instance) (peer_directory_backend_ready{job="peer-directory-probes"}) == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The {{ $labels.backend }} server is failing authenticated probes."
+
+      - alert: PeerDirectoryDatabaseStatsUnavailable
+        expr: |
+          peer_directory_postgres_up{job="peer-directory-database"} == 0
+          or time() - peer_directory_postgres_collected_timestamp_seconds{job="peer-directory-database"} > 30
+          or up{job="peer-directory-database"} == 0
+          or (up{job="peer-directory-database"} unless on (job, instance) peer_directory_postgres_up)
+          or absent(up{job="peer-directory-database"})
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Check the peer directory database observer and textfile collector."
+
+      - alert: PeerDirectoryReplicationUnavailable
+        expr: |
+          peer_directory_postgres_primary{job="peer-directory-database"} == 0
+          or peer_directory_postgres_synchronous_standbys{job="peer-directory-database"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "The peer directory writer lacks a primary or synchronous standby."
+
+      - alert: PeerDirectoryDatabaseCapacity
+        expr: peer_directory_postgres_connection_headroom{job="peer-directory-database"} < 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Fewer than ten unreserved peer directory database connections remain."
+
+      - alert: PeerDirectoryReplayBacklog
+        expr: |
+          peer_directory_postgres_sync_waiters{job="peer-directory-database"} > 0
+          and on (job, instance) peer_directory_postgres_replay_backlog_bytes{job="peer-directory-database"} > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Synchronous commits are waiting while the peer directory standby is behind."
