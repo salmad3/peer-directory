@@ -1,0 +1,78 @@
+# Peer directory
+
+A publisher leases a name to an IPv4 address and port. A reader can look
+up that name without taking ownership or sending a download receipt.
+C, Go and Rust implement the same protocol and keep each tenant’s
+listings separate.
+
+[Lease protocol](docs/directory.md) · [Client](docs/client.md) · [Operations](docs/operations.md) · [Load test](docs/scale.md)
+
+## When a publisher changes ports
+
+The original index waited for a receipt after returning a search result.
+If the reader disappeared, the next publisher’s registration could be
+mistaken for that receipt. Here the lookup ends with the reply, and each
+new claim gets a fresh lease ID.
+
+| Operation | Directory state |
+| --- | --- |
+| Claim `reports` at port 7010 | The publisher receives lease A. |
+| Drop A and claim `reports` at port 7011 | The same publisher receives lease B. |
+| Retry the delayed drop for A | The server returns `ERR STALE`. Readers still find port 7011. |
+
+A renewal keeps its lease ID. The server checks the principal and ID
+under the tenant lock, so a delayed operation for a previous lease
+cannot change the new listing.
+
+## Try a handoff
+
+Use a C17 compiler, Make, pkg-config, OpenSSL 3 development headers
+and Python 3.10 or later. Run from the repository root. The setup
+command requires a new directory.
+
+```sh
+make c
+python3 tools/provision.py build/lab north/publisher
+build/c-server 9101 build/lab/accounts - 8
+```
+
+In another terminal at the same root, claim and replace a listing. The
+second drop of the old lease should fail. The lookup should return 7011.
+
+```sh
+peer_directory() {
+    python3 -m client --port 9101 --token-file build/lab/keys/north/publisher.key "$@"
+}
+lease=$(peer_directory claim reports 127.0.0.1 7010 |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["lease"])')
+peer_directory drop reports "$lease"
+peer_directory claim reports 127.0.0.1 7011
+peer_directory drop reports "$lease" || true
+peer_directory lookup reports
+```
+
+## How much does another tenant's traffic matter?
+
+A reader looked up one name while two writers in a different tenant
+withdrew and reclaimed listings. In the C runs, the median p95 lookup
+time rose from 0.146 ms alone to 0.246 ms with the writers active.
+Filling their table to 4,096 entries moved it to 0.230 ms. The
+[experiment](docs/churn.md) shows all three implementations and checks
+that every expired slot can be reused.
+
+## Verify the implementations
+
+```sh
+make test-c     # Include the deterministic lease clock
+make ports      # Build C, Go and Rust
+make compare    # Compare replies with an independent model
+make verify     # Include fault injection, sanitizers and Go race detection
+```
+
+The [verification guide](docs/verification.md) covers toolchains, TLS and
+the [10,000-tenant trial](docs/scale.md). With the companion file server,
+[run all nine pairings](docs/paired.md) to discover and download a file.
+
+The directory binds to loopback and keeps leases in memory. A restart
+clears every listing. Treat published endpoints as untrusted input and
+authenticate the peer separately before exchanging data.

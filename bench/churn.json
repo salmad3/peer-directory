@@ -1,0 +1,765 @@
+{
+  "system": "Darwin",
+  "architecture": "arm64",
+  "logical_cpus": 14,
+  "limit": 4096,
+  "rotating_keys": 64,
+  "windows": 16,
+  "seed": 4031,
+  "short_ttl_ms": 250,
+  "runs": [
+    {
+      "c": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0874,
+            "p95": 0.1575,
+            "p99": 0.1964,
+            "max": 2.3582
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1498,
+              "p95": 0.2316,
+              "p99": 0.2695,
+              "max": 0.3377
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1527,
+              "p95": 0.2305,
+              "p99": 0.2823,
+              "max": 0.3293
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1542,
+              "p95": 0.2382,
+              "p99": 0.2786,
+              "max": 0.3289
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1383,
+              "p95": 0.2074,
+              "p99": 0.2417,
+              "max": 0.2995
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1513,
+              "p95": 0.2392,
+              "p99": 0.2797,
+              "max": 0.3465
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1523,
+              "p95": 0.2446,
+              "p99": 0.2902,
+              "max": 0.3748
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.4866,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0925,
+              "p95": 0.1368,
+              "p99": 0.2039,
+              "max": 2.3886
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "go": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0901,
+            "p95": 0.1244,
+            "p99": 0.1435,
+            "max": 0.1812
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1782,
+              "p95": 0.2699,
+              "p99": 0.3232,
+              "max": 47.683
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1794,
+              "p95": 0.2706,
+              "p99": 0.3344,
+              "max": 47.7621
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1767,
+              "p95": 0.2703,
+              "p99": 0.3263,
+              "max": 2.1609
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1722,
+              "p95": 0.2566,
+              "p99": 0.2949,
+              "max": 0.3292
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1742,
+              "p95": 0.2603,
+              "p99": 0.3028,
+              "max": 0.3542
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1698,
+              "p95": 0.2567,
+              "p99": 0.3073,
+              "max": 0.3719
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.8987,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.091,
+              "p95": 0.1338,
+              "p99": 0.2137,
+              "max": 2.1298
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "rust": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0679,
+            "p95": 0.1037,
+            "p99": 0.1293,
+            "max": 0.1653
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.143,
+              "p95": 0.217,
+              "p99": 0.2583,
+              "max": 1.4392
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1419,
+              "p95": 0.2259,
+              "p99": 0.2704,
+              "max": 1.4223
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.143,
+              "p95": 0.2191,
+              "p99": 0.267,
+              "max": 0.328
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1502,
+              "p95": 0.2355,
+              "p99": 0.3114,
+              "max": 2.3241
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1506,
+              "p95": 0.2322,
+              "p99": 0.3113,
+              "max": 2.3275
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1501,
+              "p95": 0.232,
+              "p99": 0.2764,
+              "max": 2.1585
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.5939,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0905,
+              "p95": 0.14,
+              "p99": 0.1791,
+              "max": 33.7881
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      }
+    },
+    {
+      "go": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0929,
+            "p95": 0.1325,
+            "p99": 0.151,
+            "max": 0.1845
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1778,
+              "p95": 0.2654,
+              "p99": 0.3152,
+              "max": 0.372
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1817,
+              "p95": 0.2749,
+              "p99": 0.3122,
+              "max": 0.3721
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1782,
+              "p95": 0.2613,
+              "p99": 0.3022,
+              "max": 0.3562
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1812,
+              "p95": 0.2711,
+              "p99": 0.3193,
+              "max": 2.4654
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1798,
+              "p95": 0.2674,
+              "p99": 0.3099,
+              "max": 2.5482
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1786,
+              "p95": 0.2635,
+              "p99": 0.3005,
+              "max": 2.4756
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 1.2448,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0851,
+              "p95": 0.1254,
+              "p99": 0.1996,
+              "max": 34.4603
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "rust": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0742,
+            "p95": 0.107,
+            "p99": 0.1236,
+            "max": 0.1482
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.144,
+              "p95": 0.2322,
+              "p99": 0.4107,
+              "max": 72.3146
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1428,
+              "p95": 0.2342,
+              "p99": 0.4389,
+              "max": 2.3472
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1465,
+              "p95": 0.233,
+              "p99": 0.4487,
+              "max": 72.2856
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1618,
+              "p95": 0.2454,
+              "p99": 0.2753,
+              "max": 2.1386
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1614,
+              "p95": 0.246,
+              "p99": 0.2843,
+              "max": 2.2291
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1627,
+              "p95": 0.2396,
+              "p99": 0.2742,
+              "max": 2.2301
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 1.0922,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0914,
+              "p95": 0.1509,
+              "p99": 0.1913,
+              "max": 2.5489
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "c": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0938,
+            "p95": 0.1408,
+            "p99": 0.159,
+            "max": 0.1794
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1671,
+              "p95": 0.246,
+              "p99": 0.29,
+              "max": 2.4834
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1683,
+              "p95": 0.253,
+              "p99": 0.307,
+              "max": 2.4728
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1702,
+              "p95": 0.2486,
+              "p99": 0.2819,
+              "max": 0.3325
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1547,
+              "p95": 0.231,
+              "p99": 0.2688,
+              "max": 2.5421
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.169,
+              "p95": 0.2539,
+              "p99": 0.3016,
+              "max": 2.398
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1708,
+              "p95": 0.256,
+              "p99": 0.3086,
+              "max": 2.375
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.6599,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0961,
+              "p95": 0.1443,
+              "p99": 0.1977,
+              "max": 2.3346
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      }
+    },
+    {
+      "rust": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0911,
+            "p95": 0.1315,
+            "p99": 0.1616,
+            "max": 0.1894
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1441,
+              "p95": 0.223,
+              "p99": 0.2642,
+              "max": 2.222
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1456,
+              "p95": 0.2186,
+              "p99": 0.2695,
+              "max": 0.3317
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1454,
+              "p95": 0.2218,
+              "p99": 0.2685,
+              "max": 2.2822
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1662,
+              "p95": 0.245,
+              "p99": 0.2844,
+              "max": 2.6628
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1663,
+              "p95": 0.2484,
+              "p99": 0.2896,
+              "max": 2.6704
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1685,
+              "p95": 0.2456,
+              "p99": 0.2982,
+              "max": 2.2643
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.9379,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0927,
+              "p95": 0.1538,
+              "p99": 0.2246,
+              "max": 2.522
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "c": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.0983,
+            "p95": 0.1456,
+            "p99": 0.168,
+            "max": 0.2383
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1646,
+              "p95": 0.2561,
+              "p99": 0.2879,
+              "max": 2.5746
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1623,
+              "p95": 0.2509,
+              "p99": 0.3169,
+              "max": 2.656
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1668,
+              "p95": 0.26,
+              "p99": 0.315,
+              "max": 2.5947
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1554,
+              "p95": 0.2297,
+              "p99": 0.2763,
+              "max": 2.4406
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1667,
+              "p95": 0.2499,
+              "p99": 0.3027,
+              "max": 2.527
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1676,
+              "p95": 0.258,
+              "p99": 0.3023,
+              "max": 2.451
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.5894,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.0993,
+              "p95": 0.1712,
+              "p99": 0.251,
+              "max": 36.1348
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      },
+      "go": {
+        "sparse_alone": {
+          "count": 1024,
+          "latency_ms": {
+            "p50": 0.095,
+            "p95": 0.1338,
+            "p99": 0.16,
+            "max": 0.261
+          }
+        },
+        "small": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.171,
+              "p95": 0.2578,
+              "p99": 0.3197,
+              "max": 2.4565
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1708,
+              "p95": 0.2601,
+              "p99": 0.3065,
+              "max": 2.4295
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1703,
+              "p95": 0.2618,
+              "p99": 0.3115,
+              "max": 2.4605
+            }
+          }
+        },
+        "full": {
+          "sparse_lookup": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1709,
+              "p95": 0.2632,
+              "p99": 0.3093,
+              "max": 51.9792
+            }
+          },
+          "hot_drop": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1693,
+              "p95": 0.2558,
+              "p99": 0.3126,
+              "max": 51.9174
+            }
+          },
+          "hot_claim": {
+            "count": 1024,
+            "latency_ms": {
+              "p50": 0.1713,
+              "p95": 0.2639,
+              "p99": 0.3123,
+              "max": 52.0425
+            }
+          }
+        },
+        "refill": {
+          "first_claim_ms": 0.5627,
+          "remaining_claims": {
+            "count": 4095,
+            "latency_ms": {
+              "p50": 0.1133,
+              "p95": 0.1577,
+              "p99": 0.1915,
+              "max": 2.3484
+            }
+          },
+          "expired_names_absent": 4096,
+          "new_names_found": 4096
+        }
+      }
+    }
+  ]
+}

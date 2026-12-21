@@ -1,0 +1,125 @@
+[
+  {
+    "architecture": "arm64",
+    "binary": "c-server",
+    "burst": {
+      "busy_then_recovered": 0,
+      "first_pass": 1000,
+      "first_wave_ms": 32.749,
+      "probe_ms": 0.754,
+      "release_ms": 4.83
+    },
+    "headers": 1000,
+    "logical_cpus": 14,
+    "publish": {
+      "latency_ms": {
+        "max": 36.677,
+        "p50": 3.128,
+        "p95": 5.401,
+        "p99": 6.983
+      },
+      "requests": 10000,
+      "seconds": 1.050732
+    },
+    "requests": 50000,
+    "requests_per_second": 8712.6,
+    "rounds": 2,
+    "rss_after_workload_kib": 12480,
+    "seconds": 5.738798,
+    "system": "Darwin",
+    "tenants": 10000,
+    "verify": {
+      "latency_ms": {
+        "max": 51.093,
+        "p50": 3.449,
+        "p95": 5.932,
+        "p99": 7.518
+      },
+      "requests": 40000,
+      "seconds": 4.688066
+    },
+    "workers": 32
+  },
+  {
+    "architecture": "arm64",
+    "binary": "go-server",
+    "burst": {
+      "busy_then_recovered": 0,
+      "first_pass": 1000,
+      "first_wave_ms": 32.937,
+      "probe_ms": 0.655,
+      "release_ms": 5.294
+    },
+    "headers": 1000,
+    "logical_cpus": 14,
+    "publish": {
+      "latency_ms": {
+        "max": 37.617,
+        "p50": 3.475,
+        "p95": 5.932,
+        "p99": 7.842
+      },
+      "requests": 10000,
+      "seconds": 1.191171
+    },
+    "requests": 50000,
+    "requests_per_second": 8051.1,
+    "rounds": 2,
+    "rss_after_workload_kib": 36336,
+    "seconds": 6.210369,
+    "system": "Darwin",
+    "tenants": 10000,
+    "verify": {
+      "latency_ms": {
+        "max": 49.77,
+        "p50": 3.699,
+        "p95": 6.321,
+        "p99": 8.075
+      },
+      "requests": 40000,
+      "seconds": 5.019198
+    },
+    "workers": 32
+  },
+  {
+    "architecture": "arm64",
+    "binary": "rust-server",
+    "burst": {
+      "busy_then_recovered": 0,
+      "first_pass": 1000,
+      "first_wave_ms": 31.445,
+      "probe_ms": 0.51,
+      "release_ms": 4.92
+    },
+    "headers": 1000,
+    "logical_cpus": 14,
+    "publish": {
+      "latency_ms": {
+        "max": 44.272,
+        "p50": 3.251,
+        "p95": 6.031,
+        "p99": 10.769
+      },
+      "requests": 10000,
+      "seconds": 1.173894
+    },
+    "requests": 50000,
+    "requests_per_second": 8411.7,
+    "rounds": 2,
+    "rss_after_workload_kib": 10512,
+    "seconds": 5.944109,
+    "system": "Darwin",
+    "tenants": 10000,
+    "verify": {
+      "latency_ms": {
+        "max": 62.347,
+        "p50": 3.497,
+        "p95": 6.009,
+        "p99": 7.58
+      },
+      "requests": 40000,
+      "seconds": 4.770215
+    },
+    "workers": 32
+  }
+]
