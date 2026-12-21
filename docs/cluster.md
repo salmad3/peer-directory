@@ -30,8 +30,9 @@ three database processes on one host. A sends WAL to its synchronous
 standby B. B forwards it to C. The test can promote only B. C can lag
 behind B until the promotion completes.
 
-The [drill](../cluster/exercise.py) pauses replay twice. First, all three
-writers and three readers must wait until B applies their transactions.
+The [drill](../cluster/exercise.py) pauses replay twice. Each implementation
+submits a write, a read and a request to drop a missing lease.
+All nine calls must wait until B replays their transactions.
 Then the drill pauses B with monitoring active. A connected standby that
 stops applying changes must close every route. Direct requests during the
 stall must fail without adding more blocked commits after the guard trips.
@@ -134,13 +135,18 @@ Each request runs as one autocommit statement. A tenant lock serializes
 updates and quota decisions. Readers share the lock. The database must be
 a writer with a streaming synchronous standby. The adapters request
 [`remote_apply`](https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION)
-and wait for the final transaction status. Even reads emit a small WAL
-record so a client cannot see a local write ahead of the replay barrier.
+and wait for the final transaction status. A successful change writes
+to a logged table. Reads and valid commands that change nothing emit a
+transactional WAL record. Both paths wait for replay before replying.
 Budget for disk writes and replica latency on reads and probes.
 The guard checks the writer’s settings. Verify the standby’s durability
 settings separately. Keep the named standby fixed during normal operation.
 Changing membership requires draining traffic and confirming the candidate
 has replayed the last acknowledged transaction.
+
+A lookup reports the remaining lease lifetime when the database reads
+the entry. Replay and delivery consume part of it. On the client, count
+from when the request left the process and renew early.
 
 The request function checks for sessions waiting on synchronous replication.
 When three requests from the service login have run for over two seconds

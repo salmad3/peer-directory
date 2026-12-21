@@ -57,6 +57,12 @@ class Scenario:
         time.sleep(0.2)
         assert call("rust", "LOOKUP brief") == b"ERR MISSING\n"
 
+    def missing_during_pause(self, lang, token):
+        assert (
+            self.app.request(lang, "DROP missing " + "0" * 32, token=token)
+            == b"ERR MISSING\n"
+        )
+
     def during_pause(self, lang, i):
         assert self.app.request(
             lang,

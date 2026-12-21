@@ -99,10 +99,6 @@ BEGIN
         IF host(args[3]::inet) <> args[3] THEN RETURN; END IF;
     END IF;
 
-    -- A read can observe a local change still waiting for replay. Give
-    -- even read-only replies a transactional WAL record so their commit
-    -- waits for the same replay barrier. No identifiers enter the marker.
-    PERFORM pg_logical_emit_message(true, 'directory', ''::text);
     -- Serialize quota decisions and state changes across all frontends.
     -- Subsequent statements take fresh snapshots at READ COMMITTED.
     IF op = 'LOOKUP' THEN
@@ -115,35 +111,44 @@ BEGIN
     instant := clock_timestamp();
     SELECT * INTO item FROM directory.lease WHERE tenant = org AND key = name;
     live := FOUND AND item.expires > instant;
-    IF op = 'CLAIM' THEN
-        IF live THEN result := 'ERR TAKEN'; RETURN; END IF;
-        DELETE FROM directory.lease WHERE tenant = org AND expires <= instant;
-        IF (SELECT count(*) FROM directory.lease WHERE tenant = org) >= capacity THEN
-            result := 'ERR FULL';
+    -- Only a logged mutation can return directly. Reads and no-ops
+    -- need a transactional WAL marker to wait for the same replay barrier.
+    <<request>>
+    BEGIN
+        IF op = 'CLAIM' THEN
+            IF live THEN result := 'ERR TAKEN'; EXIT request; END IF;
+            DELETE FROM directory.lease WHERE tenant = org AND expires <= instant;
+            IF (SELECT count(*) FROM directory.lease WHERE tenant = org) >= capacity THEN
+                result := 'ERR FULL';
+                EXIT request;
+            END IF;
+            item.generation := replace(gen_random_uuid()::text, '-', '');
+            INSERT INTO directory.lease VALUES (
+                org, name, actor, item.generation, args[3]::inet, args[4]::integer, ttl,
+                instant + ttl * interval '1 millisecond'
+            );
+            result := 'OK LEASE ' || item.generation;
+            RETURN;
+        ELSIF NOT live THEN
+            result := 'ERR MISSING';
+        ELSIF op = 'LOOKUP' THEN
+            result := format('OK AT %s %s %s', host(item.address), item.port,
+                             least(item.granted_ms,
+                                   ceil(extract(epoch FROM item.expires - instant) * 1000))::integer);
+        ELSIF item.principal <> actor OR item.generation <> args[3] THEN
+            result := 'ERR STALE';
+        ELSIF op = 'RENEW' THEN
+            UPDATE directory.lease SET granted_ms = ttl, expires = instant + ttl * interval '1 millisecond'
+            WHERE tenant = org AND key = name;
+            result := 'OK';
+            RETURN;
+        ELSE
+            DELETE FROM directory.lease WHERE tenant = org AND key = name;
+            result := 'OK';
             RETURN;
         END IF;
-        item.generation := replace(gen_random_uuid()::text, '-', '');
-        INSERT INTO directory.lease VALUES (
-            org, name, actor, item.generation, args[3]::inet, args[4]::integer, ttl,
-            instant + ttl * interval '1 millisecond'
-        );
-        result := 'OK LEASE ' || item.generation;
-    ELSIF NOT live THEN
-        result := 'ERR MISSING';
-    ELSIF op = 'LOOKUP' THEN
-        result := format('OK AT %s %s %s', host(item.address), item.port,
-                         least(item.granted_ms,
-                               ceil(extract(epoch FROM item.expires - instant) * 1000))::integer);
-    ELSIF item.principal <> actor OR item.generation <> args[3] THEN
-        result := 'ERR STALE';
-    ELSIF op = 'RENEW' THEN
-        UPDATE directory.lease SET granted_ms = ttl, expires = instant + ttl * interval '1 millisecond'
-        WHERE tenant = org AND key = name;
-        result := 'OK';
-    ELSE
-        DELETE FROM directory.lease WHERE tenant = org AND key = name;
-        result := 'OK';
-    END IF;
+    END request;
+    PERFORM pg_logical_emit_message(true, 'directory', ''::text);
 END;
 $$;
 REVOKE ALL ON FUNCTION directory.apply(text,text,integer,text,bytea) FROM PUBLIC;
