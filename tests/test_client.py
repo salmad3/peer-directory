@@ -1,5 +1,6 @@
 """Exercise the public CLI, token handling and one-shot wire client."""
 
+import io
 import json
 import shutil
 import socket
@@ -9,13 +10,14 @@ import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
 from support import TOKEN, Server
 
 from client import Client, ProtocolError, ServerError
+from client.__main__ import main
 
 
 @contextmanager
@@ -227,6 +229,45 @@ class ClientTests(unittest.TestCase):
             self.assertEqual(client.lookup("reports").port, 8010)
             with self.assertRaisesRegex(ServerError, "TAKEN"):
                 client.claim("reports", "127.0.0.1", 8010)
+
+    def test_connection_failure_after_send_prints_recovery_advice(self):
+        command = ["claim", "reports", "127.0.0.1", "8010"]
+        argv = [
+            "client",
+            "--tls",
+            "--port",
+            "1",
+            "--token-file",
+            str(self.token),
+            *command,
+        ]
+        for failure in (
+            ssl.SSLEOFError(),
+            ssl.SSLZeroReturnError(),
+            ConnectionAbortedError(),
+        ):
+            with (
+                self.subTest(error=type(failure).__name__),
+                patch.object(sys, "argv", argv),
+                patch.object(Client, "_connect") as connect,
+                redirect_stderr(io.StringIO()) as diagnostic,
+            ):
+                sock = connect.return_value.__enter__.return_value
+                sock.send.side_effect = len
+                sock.recv.side_effect = failure
+                self.assertEqual(main(), 1)
+                self.assertEqual(sock.send.call_count, 1)
+                self.assertIn("lease may remain active", diagnostic.getvalue())
+                self.assertNotIn(TOKEN, diagnostic.getvalue())
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(
+                Client, "_connect", side_effect=ssl.SSLCertVerificationError()
+            ),
+            redirect_stderr(io.StringIO()) as diagnostic,
+        ):
+            self.assertEqual(main(), 1)
+            self.assertNotIn("lease may remain active", diagnostic.getvalue())
 
     def test_ambiguous_claim_warns_about_expiry(self):
         with responder(b"") as (port, _):
