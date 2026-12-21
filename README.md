@@ -84,11 +84,33 @@ through a second ingress. After [recovery from archived WAL](docs/site-recovery.
 a withdrawn endpoint can reappear. The directory clears restored leases
 before accepting new claims.
 
+## Recovery under load
+
+The directory and the [file service](https://github.com/salmad3/resumable-file-transfer)
+passed [three of nine trials](docs/replication-waits.md#repeat-trials-after-promotion)
+on one Mac with a shared SSD. They passed twice in a row, short of
+our target of three consecutive passes.
+
+After standby promotion, each client scheduled 40 workflows per second
+for five minutes across 10,000 tenants. Each service had to complete
+12,000 workflows and verify its restore. The final trial ended with 317
+missed starts across both clients.
+
+In trial 7 the directory recovered all 10,000 tenant generations and
+cleared the old leases. The file backup failed for an unknown reason.
+In trial 8 the directory client received 50 empty replies. The traces
+cannot tell us which lease changes committed.
+
+Performance across independent hosts remains unverified. The separate
+[writer loss test](docs/under-load.md#abrupt-writer-loss-during-traffic)
+covers requests in flight during failover.
+
 ## Verify the implementations
 
-The [paired trials](docs/isolation.md) trace missed starts at 40 workflows
-per second per service. The [replication traces](docs/replication-waits.md)
-show how long both log disks took to flush and which runs passed recovery.
+On each push, [GitHub Actions](.github/workflows/verify.yml) runs a
+15-second replication workload. The paired trials run separately.
+The [scheduling analysis](docs/isolation.md) explains how the clients
+count missed starts.
 
 ```sh
 make test-c     # Include the deterministic lease clock
