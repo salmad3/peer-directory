@@ -74,6 +74,11 @@ acknowledged write. The [operations guide](ops/README.md) covers HAProxy
 routing, replay lag and alerts. The [traffic driver](bench/sustain.md)
 measures latency from each scheduled arrival.
 
+A lost claim reply can leave a listing live. The [network drill](docs/hosts.md)
+checks that case during a partition. The [restore drill](docs/restore.md)
+verifies backed-up listings offline, clears them and rejects old lease IDs
+after publishers register again.
+
 ## Verify the implementations
 
 ```sh
