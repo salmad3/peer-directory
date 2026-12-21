@@ -86,6 +86,9 @@ before accepting new claims.
 
 ## Verify the implementations
 
+The [paired trials](docs/isolation.md) trace missed starts at 40 workflows
+per second per service and check both datasets after recovery.
+
 ```sh
 make test-c     # Include the deterministic lease clock
 make ports      # Build C, Go and Rust
