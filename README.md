@@ -79,6 +79,11 @@ checks that case during a partition. The [restore drill](docs/restore.md)
 verifies backed-up listings offline, clears them and rejects old lease IDs
 after publishers register again.
 
+The [client](docs/client-failover.md) can renew an existing lease
+through a second ingress. After [recovery from archived WAL](docs/site-recovery.md),
+a withdrawn endpoint can reappear. The directory clears restored leases
+before accepting new claims.
+
 ## Verify the implementations
 
 ```sh

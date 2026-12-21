@@ -5,6 +5,10 @@ a name to a new endpoint while other tenants change registrations.
 Each command opens a fresh TLS 1.3 connection. HAProxy can route a lookup
 or withdrawal to a different server than the one that issued the lease.
 
+Use [client checkpoints](checkpoints.md) to retain progress through a
+failed metrics scrape or a broken tunnel. The [paired trial](concurrent.md)
+compares this workload with the companion service active and idle.
+
 A client claims a unique name for 60 seconds and checks that a neighboring
 tenant cannot find or withdraw it. The client renews for 30 seconds and
 reads back the endpoint. After withdrawing the lease, the client claims
