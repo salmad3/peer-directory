@@ -78,10 +78,12 @@ def transfer(peer_api, file_api, index, peer_tokens, store, file_tokens):
     first = publisher.claim(digest, LOCAL, store.port)
     endpoint = reader.lookup(digest)
 
-    # A different registration must succeed before the download has started.
-    # Deliberately use the directory port to check rejection of a wrong port.
+    # The directory can advertise another port. The downloader must reject it.
     wrong = reader.claim("other", LOCAL, index.port)
-    if matches(publisher.lookup("other"), store):
+    advertised = publisher.lookup("other")
+    if not matches(advertised, index):
+        raise AssertionError("lookup changed the advertised endpoint")
+    if matches(advertised, store):
         raise AssertionError("accepted a different loopback port")
     reader.drop("other", wrong)
 

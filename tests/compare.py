@@ -7,7 +7,7 @@ from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 
-from support import OTHER, Server
+from support import NEIGHBOR, OTHER, Server
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = ("c", "go", "rust")
@@ -92,6 +92,8 @@ def check_handoffs(server):
                 or server.request(f"DROP mobile {prior}") != b"ERR STALE\n"
             ):
                 raise AssertionError("old lease affected a new owner")
+        if server.request("LOOKUP mobile", token=NEIGHBOR) != b"ERR MISSING\n":
+            raise AssertionError("listing reached a different tenant")
         if server.request(f"RENEW mobile {current} 30000") != b"OK\n":
             raise AssertionError("owner renewal rejected")
         lookup = server.request("LOOKUP mobile", token=OTHER)
@@ -119,6 +121,15 @@ def main():
                 raise AssertionError(
                     f"{language} failed to establish the initial lease"
                 )
+            for malformed in (
+                "LOOKUP",
+                "LOOKUP lock extra",
+                "CLAIM lock",
+                "RENEW lock",
+                "DROP lock",
+            ):
+                if server.request(malformed, token=OTHER) != b"ERR BAD\n":
+                    raise AssertionError(f"{language} accepted a malformed request")
             servers[language] = server
         for command in cases():
             expected = oracle(command)
