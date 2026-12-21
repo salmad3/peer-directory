@@ -33,9 +33,11 @@ must be regular files owned by the accounts that read them.
 The provisioner is for a fresh test environment. For rotation, add a new
 digest with the same tenant and principal to a replacement manifest.
 Restart the shard, migrate the client and restart again with the old
-digest removed. A running process keeps its original credentials. After each
-restart, have publishers register again. Verify that the retired key
-returns `ERR AUTH` after the second restart.
+digest removed. A running process keeps its original credentials. Each
+restart drops every tenant’s leases on that shard. Schedule both outages
+and have publishers register again after each one. The
+[rotation test](../tests/test_rotation.py) checks lease replacement
+and rejects the retired key after the second restart.
 
 ## Request framing
 
@@ -63,7 +65,9 @@ A five-second socket deadline starts at accept. A partial header stays
 outside the worker pool. Each tenant may occupy eight places across
 running and queued commands. There are 32 workers. The process reserves
 160 descriptors for worker sockets, storage handles and runtime use.
-It refuses to start with a soft descriptor limit below 256.
+The effective soft limit must be at least 256. Go can raise the soft
+limit before the server starts. To apply the same budget to all three
+implementations, set both the soft and hard limits on the service process.
 
 | Descriptor limit at startup | Queue slots | Incomplete headers |
 | --- | ---: | --- |
@@ -91,7 +95,9 @@ For a dynamic stream module set `NGINX_STREAM_MODULE` to its absolute path.
 
 The example runs in the foreground for the test. It accepts TLS 1.3
 and [limits concurrent connections](https://nginx.org/en/docs/stream/ngx_stream_limit_conn_module.html)
-by source IP. Multiple clients can share one address. The
+to 64 per source IP. Clients behind a shared gateway draw from the
+same allowance. A connection can close at the proxy before the backend
+receives a command, without an application-level error. The
 [proxy timeout](https://nginx.org/en/docs/stream/ngx_stream_proxy_module.html#proxy_timeout)
 applies to idle intervals on the proxied connection. The application
 still enforces its own deadline.
