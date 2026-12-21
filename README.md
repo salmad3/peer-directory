@@ -4,7 +4,7 @@ A publisher registers an IPv4 address and port under a name. Readers
 can look up that name until the lease expires or the publisher withdraws
 it. The C, Go and Rust servers keep each tenant’s listings separate.
 
-[Lease protocol](docs/directory.md) · [Client](docs/client.md) · [Operations](docs/operations.md) · [Load test](docs/scale.md)
+[Lease protocol](docs/directory.md) · [Client](docs/client.md) · [Operations](docs/operations.md) · [Replication](docs/cluster.md) · [Load test](docs/scale.md)
 
 ## When a publisher changes ports
 
@@ -61,6 +61,19 @@ Filling their table to 4,096 entries moved it to 0.230 ms. The
 [experiment](docs/churn.md) shows all three implementations and checks
 that every expired slot can be reused.
 
+## Run several servers on one shard
+
+A publisher can claim a name through C, renew it through Go and withdraw
+it through Rust. The three servers share a PostgreSQL writer. The lease
+and its ownership checks survive application restarts and promotion of the
+synchronous standby.
+
+Run `make verify-ha` to [exercise failover](docs/cluster.md). The drill
+stops each server, changes the database writer under load and checks every
+acknowledged write. The [operations guide](ops/README.md) covers HAProxy
+routing, replay lag and alerts. The [traffic driver](bench/sustain.md)
+measures latency from each scheduled arrival.
+
 ## Verify the implementations
 
 ```sh
@@ -74,6 +87,6 @@ The [verification guide](docs/verification.md) covers toolchains, TLS and
 the [10,000-tenant trial](docs/scale.md). With the companion file server,
 [run all nine pairings](docs/paired.md) to discover and download a file.
 
-The directory binds to loopback and keeps leases in memory. A restart
+The standalone directory keeps leases in memory. A restart
 clears every listing. Treat published endpoints as untrusted input and
 authenticate the peer separately before exchanging data.

@@ -23,7 +23,7 @@ withdraw it. Consider a publisher moving to a different port.
 | A delayed retry of the first drop arrives. | The directory returns `ERR STALE`. Port 7011 stays listed. |
 | Bob tries to renew B using his own credential. | The directory returns `ERR STALE`, even with the correct ID. |
 
-Each claim draws a fresh random 128-bit ID. A renewal keeps the current
+Each claim gets a fresh 128-bit ID. A renewal keeps the current
 ID. It sets the deadline relative to the time the server processes the
 renewal. A retry can therefore move the deadline again. A delayed drop
 for that same ID can still cancel a renewed lease. Serialize updates for
@@ -60,6 +60,10 @@ The endpoint may disappear before a reader connects. Treat it as
 publisher-supplied data and check it against local routing policy.
 
 ## Expiry and capacity
+
+The [replicated directory](cluster.md) stores leases in PostgreSQL and
+uses the writer’s wall clock. The rest of this section describes standalone
+servers.
 
 Each tenant has a separate lock. Under that lock the server samples a
 monotonic clock, checks the lease and copies the reply. It releases the

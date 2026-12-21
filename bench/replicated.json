@@ -1,0 +1,2207 @@
+{
+  "concurrent_services": {
+    "environment": {
+      "date_utc": "2026-12-21",
+      "system": "macOS 27.3 arm64",
+      "logical_cpus": 14,
+      "memory_gib": 36,
+      "postgresql": "18.7",
+      "haproxy": "3.2.29",
+      "nginx": "1.27.4",
+      "network": "IPv4 loopback",
+      "processes": "Both services ran concurrently on one host, with no standalone suites running.",
+      "command": "python3 -B cluster/exercise.py --tls --stall-seconds 30 --seconds 300 --rate 150",
+      "source": "ec6bfc99361687e56116b418df2be9cf54d39d4a"
+    },
+    "drill": {
+      "backend_removal_ms": {
+        "c": 758.31,
+        "go": 655.46,
+        "rust": 1197.6
+      },
+      "load": {
+        "attempted": 45000,
+        "deadlines": 0,
+        "drop_reasons": {},
+        "dropped": 0,
+        "elapsed_seconds": 299.996877,
+        "errors": 0,
+        "intervals": [
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.548,
+              "p50": 1.996,
+              "p95": 3.124,
+              "p99": 3.237
+            },
+            "latency_ms": {
+              "max": 9.267,
+              "p50": 3.508,
+              "p95": 5.187,
+              "p99": 5.854
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 9.267,
+              "p50": 3.508,
+              "p95": 5.187,
+              "p99": 5.854
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 0
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.389,
+              "p50": 2.037,
+              "p95": 3.151,
+              "p99": 3.287
+            },
+            "latency_ms": {
+              "max": 10.717,
+              "p50": 3.601,
+              "p95": 5.277,
+              "p99": 5.741
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 10.717,
+              "p50": 3.601,
+              "p95": 5.277,
+              "p99": 5.741
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 10
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 37.56,
+              "p50": 1.954,
+              "p95": 3.143,
+              "p99": 3.308
+            },
+            "latency_ms": {
+              "max": 47.614,
+              "p50": 3.538,
+              "p95": 5.23,
+              "p99": 8.731
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 47.614,
+              "p50": 3.538,
+              "p95": 5.23,
+              "p99": 8.731
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 20
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 28.237,
+              "p50": 1.96,
+              "p95": 3.161,
+              "p99": 3.343
+            },
+            "latency_ms": {
+              "max": 32.18,
+              "p50": 3.56,
+              "p95": 5.346,
+              "p99": 9.171
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 32.18,
+              "p50": 3.56,
+              "p95": 5.346,
+              "p99": 9.171
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 30
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.412,
+              "p50": 2.028,
+              "p95": 3.144,
+              "p99": 3.308
+            },
+            "latency_ms": {
+              "max": 14.169,
+              "p50": 3.584,
+              "p95": 5.277,
+              "p99": 6.7
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 14.169,
+              "p50": 3.584,
+              "p95": 5.277,
+              "p99": 6.7
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 40
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.454,
+              "p50": 1.993,
+              "p95": 3.139,
+              "p99": 3.267
+            },
+            "latency_ms": {
+              "max": 14.818,
+              "p50": 3.55,
+              "p95": 5.338,
+              "p99": 6.319
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 14.818,
+              "p50": 3.55,
+              "p95": 5.338,
+              "p99": 6.319
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 50
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 6.682,
+              "p50": 2.018,
+              "p95": 3.146,
+              "p99": 3.312
+            },
+            "latency_ms": {
+              "max": 16.437,
+              "p50": 3.592,
+              "p95": 5.347,
+              "p99": 7.089
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.437,
+              "p50": 3.592,
+              "p95": 5.347,
+              "p99": 7.089
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 60
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.377,
+              "p50": 1.987,
+              "p95": 3.138,
+              "p99": 3.239
+            },
+            "latency_ms": {
+              "max": 15.805,
+              "p50": 3.585,
+              "p95": 5.317,
+              "p99": 7.732
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.805,
+              "p50": 3.585,
+              "p95": 5.317,
+              "p99": 7.732
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 70
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 10.769,
+              "p50": 2.037,
+              "p95": 3.141,
+              "p99": 3.296
+            },
+            "latency_ms": {
+              "max": 14.322,
+              "p50": 3.631,
+              "p95": 5.233,
+              "p99": 6.267
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 14.322,
+              "p50": 3.631,
+              "p95": 5.233,
+              "p99": 6.267
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 80
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 6.051,
+              "p50": 1.94,
+              "p95": 3.158,
+              "p99": 3.311
+            },
+            "latency_ms": {
+              "max": 15.134,
+              "p50": 3.596,
+              "p95": 5.324,
+              "p99": 7.49
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.134,
+              "p50": 3.596,
+              "p95": 5.324,
+              "p99": 7.49
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 90
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 5.941,
+              "p50": 1.957,
+              "p95": 3.153,
+              "p99": 3.298
+            },
+            "latency_ms": {
+              "max": 15.971,
+              "p50": 3.654,
+              "p95": 5.541,
+              "p99": 8.373
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.971,
+              "p50": 3.654,
+              "p95": 5.541,
+              "p99": 8.373
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 100
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 6.336,
+              "p50": 1.836,
+              "p95": 3.164,
+              "p99": 3.317
+            },
+            "latency_ms": {
+              "max": 15.133,
+              "p50": 3.579,
+              "p95": 5.395,
+              "p99": 7.63
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.133,
+              "p50": 3.579,
+              "p95": 5.395,
+              "p99": 7.63
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 110
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.246,
+              "p50": 2.026,
+              "p95": 3.148,
+              "p99": 3.273
+            },
+            "latency_ms": {
+              "max": 15.809,
+              "p50": 3.59,
+              "p95": 5.354,
+              "p99": 7.408
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.809,
+              "p50": 3.59,
+              "p95": 5.354,
+              "p99": 7.408
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 120
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.458,
+              "p50": 1.962,
+              "p95": 3.156,
+              "p99": 3.278
+            },
+            "latency_ms": {
+              "max": 15.293,
+              "p50": 3.597,
+              "p95": 5.331,
+              "p99": 6.373
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.293,
+              "p50": 3.597,
+              "p95": 5.331,
+              "p99": 6.373
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 130
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.973,
+              "p50": 2.025,
+              "p95": 3.156,
+              "p99": 3.265
+            },
+            "latency_ms": {
+              "max": 16.469,
+              "p50": 3.55,
+              "p95": 5.201,
+              "p99": 7.048
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.469,
+              "p50": 3.55,
+              "p95": 5.201,
+              "p99": 7.048
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 140
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 36.457,
+              "p50": 2.01,
+              "p95": 3.166,
+              "p99": 3.375
+            },
+            "latency_ms": {
+              "max": 41.992,
+              "p50": 3.613,
+              "p95": 5.412,
+              "p99": 10.835
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 41.992,
+              "p50": 3.613,
+              "p95": 5.412,
+              "p99": 10.835
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 150
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.461,
+              "p50": 2.038,
+              "p95": 3.159,
+              "p99": 3.301
+            },
+            "latency_ms": {
+              "max": 22.583,
+              "p50": 3.578,
+              "p95": 5.348,
+              "p99": 6.169
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 22.583,
+              "p50": 3.578,
+              "p95": 5.348,
+              "p99": 6.169
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 160
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.055,
+              "p50": 2.027,
+              "p95": 3.136,
+              "p99": 3.231
+            },
+            "latency_ms": {
+              "max": 15.222,
+              "p50": 3.564,
+              "p95": 5.204,
+              "p99": 7.488
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.222,
+              "p50": 3.564,
+              "p95": 5.204,
+              "p99": 7.488
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 170
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 7.925,
+              "p50": 1.997,
+              "p95": 3.153,
+              "p99": 3.257
+            },
+            "latency_ms": {
+              "max": 17.405,
+              "p50": 3.57,
+              "p95": 5.337,
+              "p99": 6.337
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 17.405,
+              "p50": 3.57,
+              "p95": 5.337,
+              "p99": 6.337
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 180
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.974,
+              "p50": 1.98,
+              "p95": 3.153,
+              "p99": 3.28
+            },
+            "latency_ms": {
+              "max": 16.9,
+              "p50": 3.573,
+              "p95": 5.307,
+              "p99": 7.051
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.9,
+              "p50": 3.573,
+              "p95": 5.307,
+              "p99": 7.051
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 190
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.367,
+              "p50": 2.028,
+              "p95": 3.121,
+              "p99": 3.223
+            },
+            "latency_ms": {
+              "max": 36.047,
+              "p50": 4.016,
+              "p95": 5.392,
+              "p99": 12.699
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 36.047,
+              "p50": 4.016,
+              "p95": 5.392,
+              "p99": 12.699
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 200
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 8.47,
+              "p50": 2.017,
+              "p95": 3.155,
+              "p99": 3.303
+            },
+            "latency_ms": {
+              "max": 17.766,
+              "p50": 3.615,
+              "p95": 5.373,
+              "p99": 8.808
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 17.766,
+              "p50": 3.615,
+              "p95": 5.373,
+              "p99": 8.808
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 210
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.775,
+              "p50": 1.977,
+              "p95": 3.154,
+              "p99": 3.291
+            },
+            "latency_ms": {
+              "max": 16.839,
+              "p50": 3.611,
+              "p95": 5.367,
+              "p99": 7.885
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.839,
+              "p50": 3.611,
+              "p95": 5.367,
+              "p99": 7.885
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 220
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 23.636,
+              "p50": 1.963,
+              "p95": 3.162,
+              "p99": 3.506
+            },
+            "latency_ms": {
+              "max": 28.664,
+              "p50": 3.601,
+              "p95": 5.498,
+              "p99": 9.548
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 28.664,
+              "p50": 3.601,
+              "p95": 5.498,
+              "p99": 9.548
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 230
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 5.409,
+              "p50": 1.994,
+              "p95": 3.141,
+              "p99": 3.316
+            },
+            "latency_ms": {
+              "max": 14.802,
+              "p50": 3.632,
+              "p95": 5.316,
+              "p99": 8.173
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 14.802,
+              "p50": 3.632,
+              "p95": 5.316,
+              "p99": 8.173
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 240
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.373,
+              "p50": 1.939,
+              "p95": 3.157,
+              "p99": 3.305
+            },
+            "latency_ms": {
+              "max": 15.23,
+              "p50": 3.522,
+              "p95": 5.334,
+              "p99": 6.654
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.23,
+              "p50": 3.522,
+              "p95": 5.334,
+              "p99": 6.654
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 250
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.417,
+              "p50": 1.998,
+              "p95": 3.147,
+              "p99": 3.309
+            },
+            "latency_ms": {
+              "max": 16.252,
+              "p50": 3.559,
+              "p95": 5.339,
+              "p99": 8.196
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.252,
+              "p50": 3.559,
+              "p95": 5.339,
+              "p99": 8.196
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 260
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 27.603,
+              "p50": 2.025,
+              "p95": 3.15,
+              "p99": 3.314
+            },
+            "latency_ms": {
+              "max": 30.967,
+              "p50": 3.582,
+              "p95": 5.406,
+              "p99": 10.302
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 30.967,
+              "p50": 3.582,
+              "p95": 5.406,
+              "p99": 10.302
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 270
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.368,
+              "p50": 2.021,
+              "p95": 3.155,
+              "p99": 3.294
+            },
+            "latency_ms": {
+              "max": 13.653,
+              "p50": 3.602,
+              "p95": 5.36,
+              "p99": 6.229
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 13.653,
+              "p50": 3.602,
+              "p95": 5.36,
+              "p99": 6.229
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 280
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 35.429,
+              "p50": 2.044,
+              "p95": 3.161,
+              "p99": 3.325
+            },
+            "latency_ms": {
+              "max": 42.864,
+              "p50": 3.528,
+              "p95": 5.36,
+              "p99": 9.282
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 42.864,
+              "p50": 3.528,
+              "p95": 5.36,
+              "p99": 9.282
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 290
+          }
+        ],
+        "lag_ms": {
+          "max": 37.56,
+          "p50": 2.001,
+          "p95": 3.152,
+          "p99": 3.303
+        },
+        "latency_ms": {
+          "max": 47.614,
+          "p50": 3.599,
+          "p95": 5.342,
+          "p99": 7.94
+        },
+        "mismatches": 0,
+        "ok": 45000,
+        "ok_latency_ms": {
+          "max": 47.614,
+          "p50": 3.599,
+          "p95": 5.342,
+          "p99": 7.94
+        },
+        "operations": {
+          "lookup": 22500,
+          "renew": 22500
+        },
+        "rate": 150,
+        "rejections": 0,
+        "routed_sessions": {
+          "c": 15000,
+          "go": 15000,
+          "rust": 15000
+        },
+        "seconds": 300,
+        "sent": 45000,
+        "tenants": 128,
+        "transport": "tls1.3",
+        "workers": 16
+      },
+      "stalled_waiters": 6,
+      "writer_failover": {
+        "confirmed_writes_recovered": 71,
+        "first_read_after_switch_ms": 358.75,
+        "recovery_check_ms": 2438.75,
+        "successful_reads": 36,
+        "unavailable_reads": 5,
+        "uncertain_writes": 25,
+        "uncertain_writes_found": 0,
+        "verified_post_switch_writes": 6
+      }
+    }
+  },
+  "concurrent_services_and_standalone_tests": {
+    "environment": {
+      "date_utc": "2026-12-21",
+      "system": "macOS 27.3 arm64",
+      "logical_cpus": 14,
+      "memory_gib": 36,
+      "postgresql": "18.7",
+      "haproxy": "3.2.29",
+      "nginx": "1.27.4",
+      "network": "IPv4 loopback",
+      "processes": "C, Go and Rust on one host. Both services ran concurrently with other local checks.",
+      "command": "python3 -B cluster/exercise.py --tls --stall-seconds 30 --seconds 300 --rate 150",
+      "source": "24c208fda72d7bc4569f7a95c53920f5f9624961"
+    },
+    "drill": {
+      "backend_removal_ms": {
+        "c": 856.67,
+        "go": 652.92,
+        "rust": 656.7
+      },
+      "load": {
+        "attempted": 45000,
+        "deadlines": 0,
+        "drop_reasons": {
+          "queue_full": 1,
+          "scheduler_late": 1
+        },
+        "dropped": 2,
+        "elapsed_seconds": 299.995864,
+        "errors": 0,
+        "intervals": [
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.107,
+              "p50": 2.192,
+              "p95": 2.909,
+              "p99": 3.308
+            },
+            "latency_ms": {
+              "max": 16.267,
+              "p50": 3.784,
+              "p95": 5.578,
+              "p99": 6.149
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.267,
+              "p50": 3.784,
+              "p95": 5.578,
+              "p99": 6.149
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 0
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 5.404,
+              "p50": 2.199,
+              "p95": 2.912,
+              "p99": 3.215
+            },
+            "latency_ms": {
+              "max": 12.266,
+              "p50": 3.861,
+              "p95": 5.656,
+              "p99": 6.904
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 12.266,
+              "p50": 3.861,
+              "p95": 5.656,
+              "p99": 6.904
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 10
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 9.928,
+              "p50": 2.173,
+              "p95": 3.008,
+              "p99": 3.28
+            },
+            "latency_ms": {
+              "max": 16.606,
+              "p50": 3.832,
+              "p95": 5.705,
+              "p99": 7.864
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.606,
+              "p50": 3.832,
+              "p95": 5.705,
+              "p99": 7.864
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 20
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 38.913,
+              "p50": 2.209,
+              "p95": 3.137,
+              "p99": 9.829
+            },
+            "latency_ms": {
+              "max": 44.326,
+              "p50": 3.841,
+              "p95": 6.253,
+              "p99": 16.646
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 44.326,
+              "p50": 3.841,
+              "p95": 6.253,
+              "p99": 16.646
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 30
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 9.961,
+              "p50": 2.204,
+              "p95": 2.861,
+              "p99": 3.259
+            },
+            "latency_ms": {
+              "max": 16.591,
+              "p50": 3.853,
+              "p95": 5.972,
+              "p99": 7.402
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.591,
+              "p50": 3.853,
+              "p95": 5.972,
+              "p99": 7.402
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 40
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {
+              "scheduler_late": 1
+            },
+            "dropped": 1,
+            "errors": 0,
+            "lag_ms": {
+              "max": 47.465,
+              "p50": 2.212,
+              "p95": 2.967,
+              "p99": 4.082
+            },
+            "latency_ms": {
+              "max": 60.931,
+              "p50": 3.907,
+              "p95": 5.906,
+              "p99": 11.209
+            },
+            "mismatches": 0,
+            "ok": 1499,
+            "ok_latency_ms": {
+              "max": 60.931,
+              "p50": 3.907,
+              "p95": 5.906,
+              "p99": 11.209
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 749
+            },
+            "rejections": 0,
+            "sent": 1499,
+            "start_second": 50
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 20.662,
+              "p50": 2.203,
+              "p95": 2.905,
+              "p99": 3.394
+            },
+            "latency_ms": {
+              "max": 23.99,
+              "p50": 3.888,
+              "p95": 6.018,
+              "p99": 10.172
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 23.99,
+              "p50": 3.888,
+              "p95": 6.018,
+              "p99": 10.172
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 60
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 8.04,
+              "p50": 2.19,
+              "p95": 2.927,
+              "p99": 3.284
+            },
+            "latency_ms": {
+              "max": 23.352,
+              "p50": 3.793,
+              "p95": 5.777,
+              "p99": 8.875
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 23.352,
+              "p50": 3.793,
+              "p95": 5.777,
+              "p99": 8.875
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 70
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.366,
+              "p50": 2.19,
+              "p95": 2.88,
+              "p99": 3.255
+            },
+            "latency_ms": {
+              "max": 15.243,
+              "p50": 3.726,
+              "p95": 5.187,
+              "p99": 6.15
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 15.243,
+              "p50": 3.726,
+              "p95": 5.187,
+              "p99": 6.15
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 80
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.467,
+              "p50": 2.236,
+              "p95": 2.653,
+              "p99": 3.178
+            },
+            "latency_ms": {
+              "max": 131.156,
+              "p50": 3.886,
+              "p95": 9.263,
+              "p99": 13.252
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 131.156,
+              "p50": 3.886,
+              "p95": 9.263,
+              "p99": 13.252
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 90
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.392,
+              "p50": 2.186,
+              "p95": 2.849,
+              "p99": 3.252
+            },
+            "latency_ms": {
+              "max": 16.257,
+              "p50": 3.837,
+              "p95": 9.268,
+              "p99": 10.836
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.257,
+              "p50": 3.837,
+              "p95": 9.268,
+              "p99": 10.836
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 100
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.72,
+              "p50": 2.23,
+              "p95": 2.71,
+              "p99": 3.202
+            },
+            "latency_ms": {
+              "max": 13.787,
+              "p50": 3.859,
+              "p95": 8.097,
+              "p99": 11.433
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 13.787,
+              "p50": 3.859,
+              "p95": 8.097,
+              "p99": 11.433
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 110
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.343,
+              "p50": 2.195,
+              "p95": 2.863,
+              "p99": 3.242
+            },
+            "latency_ms": {
+              "max": 29.737,
+              "p50": 3.914,
+              "p95": 9.349,
+              "p99": 11.031
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 29.737,
+              "p50": 3.914,
+              "p95": 9.349,
+              "p99": 11.031
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 120
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.357,
+              "p50": 2.095,
+              "p95": 2.875,
+              "p99": 3.297
+            },
+            "latency_ms": {
+              "max": 51.322,
+              "p50": 8.074,
+              "p95": 11.162,
+              "p99": 24.079
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 51.322,
+              "p50": 8.074,
+              "p95": 11.162,
+              "p99": 24.079
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 130
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.382,
+              "p50": 2.202,
+              "p95": 2.826,
+              "p99": 3.277
+            },
+            "latency_ms": {
+              "max": 25.869,
+              "p50": 3.869,
+              "p95": 9.627,
+              "p99": 11.636
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 25.869,
+              "p50": 3.869,
+              "p95": 9.627,
+              "p99": 11.636
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 140
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.368,
+              "p50": 2.108,
+              "p95": 3.014,
+              "p99": 3.306
+            },
+            "latency_ms": {
+              "max": 29.893,
+              "p50": 3.824,
+              "p95": 8.676,
+              "p99": 11.432
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 29.893,
+              "p50": 3.824,
+              "p95": 8.676,
+              "p99": 11.432
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 150
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.365,
+              "p50": 2.148,
+              "p95": 2.958,
+              "p99": 3.279
+            },
+            "latency_ms": {
+              "max": 26.568,
+              "p50": 3.788,
+              "p95": 9.337,
+              "p99": 12.636
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 26.568,
+              "p50": 3.788,
+              "p95": 9.337,
+              "p99": 12.636
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 160
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.566,
+              "p50": 2.139,
+              "p95": 3.114,
+              "p99": 3.306
+            },
+            "latency_ms": {
+              "max": 102.545,
+              "p50": 19.012,
+              "p95": 55.558,
+              "p99": 76.021
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 102.545,
+              "p50": 19.012,
+              "p95": 55.558,
+              "p99": 76.021
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 170
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.489,
+              "p50": 2.217,
+              "p95": 3.097,
+              "p99": 3.336
+            },
+            "latency_ms": {
+              "max": 38.094,
+              "p50": 10.825,
+              "p95": 16.715,
+              "p99": 29.778
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 38.094,
+              "p50": 10.825,
+              "p95": 16.715,
+              "p99": 29.778
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 180
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.401,
+              "p50": 2.196,
+              "p95": 3.036,
+              "p99": 3.321
+            },
+            "latency_ms": {
+              "max": 39.984,
+              "p50": 10.916,
+              "p95": 17.081,
+              "p99": 29.379
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 39.984,
+              "p50": 10.916,
+              "p95": 17.081,
+              "p99": 29.379
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 190
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {
+              "queue_full": 1
+            },
+            "dropped": 1,
+            "errors": 0,
+            "lag_ms": {
+              "max": 115.112,
+              "p50": 2.208,
+              "p95": 19.237,
+              "p99": 101.693
+            },
+            "latency_ms": {
+              "max": 241.752,
+              "p50": 19.16,
+              "p95": 114.567,
+              "p99": 210.44
+            },
+            "mismatches": 0,
+            "ok": 1499,
+            "ok_latency_ms": {
+              "max": 241.752,
+              "p50": 19.16,
+              "p95": 114.567,
+              "p99": 210.44
+            },
+            "operations": {
+              "lookup": 749,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1499,
+            "start_second": 200
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.399,
+              "p50": 2.164,
+              "p95": 3.003,
+              "p99": 3.296
+            },
+            "latency_ms": {
+              "max": 64.618,
+              "p50": 3.821,
+              "p95": 28.774,
+              "p99": 46.455
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 64.618,
+              "p50": 3.821,
+              "p95": 28.774,
+              "p99": 46.455
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 210
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.068,
+              "p50": 2.219,
+              "p95": 2.813,
+              "p99": 3.288
+            },
+            "latency_ms": {
+              "max": 18.895,
+              "p50": 3.838,
+              "p95": 5.873,
+              "p99": 9.993
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 18.895,
+              "p50": 3.838,
+              "p95": 5.873,
+              "p99": 9.993
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 220
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 3.353,
+              "p50": 2.194,
+              "p95": 2.792,
+              "p99": 3.204
+            },
+            "latency_ms": {
+              "max": 18.453,
+              "p50": 3.681,
+              "p95": 4.942,
+              "p99": 9.416
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 18.453,
+              "p50": 3.681,
+              "p95": 4.942,
+              "p99": 9.416
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 230
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.898,
+              "p50": 2.196,
+              "p95": 2.878,
+              "p99": 3.271
+            },
+            "latency_ms": {
+              "max": 22.508,
+              "p50": 3.736,
+              "p95": 5.484,
+              "p99": 10.494
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 22.508,
+              "p50": 3.736,
+              "p95": 5.484,
+              "p99": 10.494
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 240
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.234,
+              "p50": 2.201,
+              "p95": 2.857,
+              "p99": 3.204
+            },
+            "latency_ms": {
+              "max": 17.818,
+              "p50": 3.791,
+              "p95": 5.561,
+              "p99": 7.175
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 17.818,
+              "p50": 3.791,
+              "p95": 5.561,
+              "p99": 7.175
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 250
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 4.927,
+              "p50": 2.193,
+              "p95": 2.832,
+              "p99": 3.227
+            },
+            "latency_ms": {
+              "max": 21.014,
+              "p50": 3.904,
+              "p95": 5.652,
+              "p99": 10.372
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 21.014,
+              "p50": 3.904,
+              "p95": 5.652,
+              "p99": 10.372
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 260
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 9.696,
+              "p50": 2.193,
+              "p95": 2.858,
+              "p99": 3.243
+            },
+            "latency_ms": {
+              "max": 18.628,
+              "p50": 3.886,
+              "p95": 5.62,
+              "p99": 8.224
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 18.628,
+              "p50": 3.886,
+              "p95": 5.62,
+              "p99": 8.224
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 270
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 5.636,
+              "p50": 2.172,
+              "p95": 2.937,
+              "p99": 3.227
+            },
+            "latency_ms": {
+              "max": 16.187,
+              "p50": 3.962,
+              "p95": 5.607,
+              "p99": 6.728
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 16.187,
+              "p50": 3.962,
+              "p95": 5.607,
+              "p99": 6.728
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 280
+          },
+          {
+            "attempted": 1500,
+            "deadlines": 0,
+            "drop_reasons": {},
+            "dropped": 0,
+            "errors": 0,
+            "lag_ms": {
+              "max": 12.6,
+              "p50": 2.165,
+              "p95": 2.859,
+              "p99": 3.236
+            },
+            "latency_ms": {
+              "max": 21.499,
+              "p50": 3.957,
+              "p95": 5.653,
+              "p99": 9.284
+            },
+            "mismatches": 0,
+            "ok": 1500,
+            "ok_latency_ms": {
+              "max": 21.499,
+              "p50": 3.957,
+              "p95": 5.653,
+              "p99": 9.284
+            },
+            "operations": {
+              "lookup": 750,
+              "renew": 750
+            },
+            "rejections": 0,
+            "sent": 1500,
+            "start_second": 290
+          }
+        ],
+        "lag_ms": {
+          "max": 115.112,
+          "p50": 2.196,
+          "p95": 2.934,
+          "p99": 3.32
+        },
+        "latency_ms": {
+          "max": 241.752,
+          "p50": 3.997,
+          "p95": 15.676,
+          "p99": 44.62
+        },
+        "mismatches": 0,
+        "ok": 44998,
+        "ok_latency_ms": {
+          "max": 241.752,
+          "p50": 3.997,
+          "p95": 15.676,
+          "p99": 44.62
+        },
+        "operations": {
+          "lookup": 22499,
+          "renew": 22499
+        },
+        "rate": 150,
+        "rejections": 0,
+        "routed_sessions": {
+          "c": 14999,
+          "go": 15000,
+          "rust": 14999
+        },
+        "seconds": 300,
+        "sent": 44998,
+        "tenants": 128,
+        "transport": "tls1.3",
+        "workers": 16
+      },
+      "stalled_waiters": 6,
+      "writer_failover": {
+        "confirmed_writes_recovered": 69,
+        "first_read_after_switch_ms": 354.05,
+        "recovery_check_ms": 2441.13,
+        "successful_reads": 36,
+        "unavailable_reads": 5,
+        "uncertain_writes": 27,
+        "uncertain_writes_found": 0,
+        "verified_post_switch_writes": 6
+      }
+    }
+  }
+}
