@@ -76,6 +76,35 @@ def oracle(command):
     return "STALE" if key == "lock" else "MISSING"
 
 
+def check_handoffs(server):
+    """Compare normalized outcomes. ID values and clocks are process-local."""
+    prior = None
+    for generation in range(32):
+        port = 8000 + generation
+        result = server.request(f"CLAIM mobile 192.0.2.1 {port} 60000")
+        match = re.fullmatch(rb"OK LEASE ([0-9a-f]{32})\n", result)
+        if not match:
+            raise AssertionError("failed to acquire a fresh lease")
+        current = match[1].decode()
+        if prior is not None:
+            if (
+                prior == current
+                or server.request(f"DROP mobile {prior}") != b"ERR STALE\n"
+            ):
+                raise AssertionError("old lease affected a new owner")
+        if server.request(f"RENEW mobile {current} 30000") != b"OK\n":
+            raise AssertionError("owner renewal rejected")
+        lookup = server.request("LOOKUP mobile", token=OTHER)
+        reply = re.fullmatch(rb"OK AT 192\.0\.2\.1 %d ([1-9][0-9]*)\n" % port, lookup)
+        if not reply or int(reply[1]) > 30000:
+            raise AssertionError("lookup disagreed with renewed generation")
+        if server.request(f"DROP mobile {current}") != b"OK\n":
+            raise AssertionError("owner withdrawal rejected")
+        if server.request("LOOKUP mobile") != b"ERR MISSING\n":
+            raise AssertionError("withdrawn listing still visible")
+        prior = current
+
+
 def main():
     counts = Counter()
     with ExitStack() as stack:
@@ -83,6 +112,7 @@ def main():
         for language in LANGUAGES:
             binary = ROOT / "build" / f"{language}-server"
             server = stack.enter_context(Server(binary=binary, limit=1))
+            check_handoffs(server)
             if not server.request("CLAIM lock 192.0.2.3 1 3600000").startswith(
                 b"OK LEASE "
             ):

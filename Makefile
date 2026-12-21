@@ -96,3 +96,10 @@ FILE_TRANSFER ?= ../file-transfer
 .PHONY: paired
 paired: ports
 	$(PYTHON) -B examples/transfer.py --file-transfer "$(FILE_TRANSFER)"
+
+sanitize: sanitize-clock
+.PHONY: sanitize-clock
+sanitize-clock: | build
+	$(CC) $(CPPFLAGS) $(STRICT) -O1 -g -fno-omit-frame-pointer -fsanitize=$(SANITIZERS) \
+		-fno-sanitize-recover=all tests/directory_clock.c $(LDFLAGS) $(CRYPTO) -o build/clock-sanitize
+	./build/clock-sanitize
