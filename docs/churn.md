@@ -40,8 +40,9 @@ aligns the starts of windows without forcing individual calls to overlap.
 ## When all leases expire
 
 In a separate phase the writers’ tenant renews each lease for 250 ms.
-The harness waits 350 ms after the final reply. It then claims 4,096
-different names without first looking up or dropping any expired name.
+Early leases can expire while later ones are still renewing. The harness
+waits 350 ms after the final reply, then claims 4,096 different names
+without first looking up or dropping any expired name.
 The harness verifies that every old name is absent, every replacement
 resolves, an additional claim fails with `ERR FULL` and the other tenant
 still has its original endpoint.

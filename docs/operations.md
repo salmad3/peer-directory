@@ -4,10 +4,11 @@ Each process serves the tenants in one credential file. Send every request
 for a given tenant to the same process. A tenant name comes from the
 server's credential lookup. A request cannot supply a different name.
 
-Start any implementation with `PORT MANIFEST ROOT LIMIT`. Port zero asks
-the OS for a free port. Wait for `READY <port>` before routing traffic.
-The backend always listens on IPv4 loopback. A limit from 1 through 4096
-applies separately to every tenant.
+Start any implementation with `PORT MANIFEST ROOT LIMIT`. To let
+the OS choose a free port, pass zero and read the port number from
+the server’s `READY <port>` line before routing traffic.
+The backend listens on IPv4 loopback. Use `-` for `ROOT` because leases
+reside in memory. Each tenant can hold up to `LIMIT` leases (1–4096).
 
 ## Provision credentials
 
@@ -32,9 +33,9 @@ must be regular files owned by the accounts that read them.
 The provisioner is for a fresh test environment. For rotation, add a new
 digest with the same tenant and principal to a replacement manifest.
 Restart the shard, migrate the client and restart again with the old
-digest removed. A running process keeps its original credentials. Plan
-for downtime and verify the old key returns `ERR AUTH`. Never reassign a
-tenant name to a different organization while its data still exists.
+digest removed. A running process keeps its original credentials. After each
+restart, have publishers register again. Verify that the retired key
+returns `ERR AUTH` after the second restart.
 
 ## Request framing
 
@@ -70,15 +71,14 @@ It refuses to start with a soft descriptor limit below 256.
 | 512–4095 | 128 | Limit minus 288, capped at 2048 |
 | 4096 and above | 1024 | 2048 |
 
-Requests wait in arrival order after header admission. Eight stalled
-requests can exhaust one tenant's allowance. Four busy tenants can
-occupy every worker. The limits bound resource use while leaving
-service time dependent on other tenants. Separate tenants with competing latency requirements
-onto different shards.
+Once a tenant has eight requests in flight, the next one can receive
+`ERR BUSY` even if another tenant can still submit work. Four busy tenants
+can occupy all 32 workers. Place tenants with competing latency
+requirements on separate shards.
 
 SIGTERM and SIGINT stop acceptance and allow admitted work to finish.
-Deadlines bound socket waits. A disk operation already in progress can
-run longer. Drain traffic at the edge before stopping the process.
+Drain traffic at the edge first. Restarting a shard removes its leases,
+so publishers need to claim their names again.
 
 ## Exercise TLS
 

@@ -1,9 +1,8 @@
 # Peer directory
 
-A publisher leases a name to an IPv4 address and port. A reader can look
-up that name without taking ownership or sending a download receipt.
-C, Go and Rust implement the same protocol and keep each tenant’s
-listings separate.
+A publisher registers an IPv4 address and port under a name. Readers
+can look up that name until the lease expires or the publisher withdraws
+it. The C, Go and Rust servers keep each tenant’s listings separate.
 
 [Lease protocol](docs/directory.md) · [Client](docs/client.md) · [Operations](docs/operations.md) · [Load test](docs/scale.md)
 
@@ -37,7 +36,8 @@ build/c-server 9101 build/lab/accounts - 8
 ```
 
 In another terminal at the same root, claim and replace a listing. The
-second drop of the old lease should fail. The lookup should return 7011.
+second attempt to drop the old lease should return `STALE`. The lookup
+should still return port 7011.
 
 ```sh
 peer_directory() {
@@ -47,8 +47,9 @@ lease=$(peer_directory claim reports 127.0.0.1 7010 |
     python3 -c 'import json, sys; print(json.load(sys.stdin)["lease"])')
 peer_directory drop reports "$lease"
 peer_directory claim reports 127.0.0.1 7011
-peer_directory drop reports "$lease" || true
-peer_directory lookup reports
+if ! peer_directory drop reports "$lease"; then
+    peer_directory lookup reports
+fi
 ```
 
 ## How much does another tenant's traffic matter?
