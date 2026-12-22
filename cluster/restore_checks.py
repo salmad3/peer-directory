@@ -6,10 +6,23 @@ from stack import LANGUAGES
 from support import NEIGHBOR, OTHER, TOKEN
 
 
-def claim(app, lang, name, port, token=TOKEN):
+class UnconfirmedWrite(AssertionError):
+    """Keep payloads and leases out of diagnostics, even on malformed replies."""
+
+    def __init__(self, phase, reply):
+        reason = {
+            b"": "empty reply",
+            b"ERR IO\n": "backend I/O",
+            b"ERR BUSY\n": "busy",
+            b"ERR NOROUTE\n": "no route",
+        }.get(reply, "unexpected reply")
+        super().__init__(f"{phase} write unconfirmed ({reason})")
+
+
+def claim(app, lang, name, port, token=TOKEN, *, phase="claim"):
     reply = app.request(lang, f"CLAIM {name} 127.0.0.1 {port} 600000", token=token)
     if not re.fullmatch(rb"OK LEASE [0-9a-f]{32}\n", reply):
-        raise AssertionError("expected a fresh lease")
+        raise UnconfirmedWrite(phase, reply)
     return reply.split()[2].decode()
 
 
@@ -26,14 +39,16 @@ class Checks:
     ]
 
     def seed(self, app):
-        self.alpha = claim(app, "c", "reports", 7010)
+        self.alpha = claim(app, "c", "reports", 7010, phase="seed")
 
     def during(self, app):
-        self.beta = claim(app, "go", "reports", 7020, NEIGHBOR)
+        self.beta = claim(app, "go", "reports", 7020, NEIGHBOR, phase="concurrent")
 
     def after(self, app):
-        assert app.request("rust", f"DROP reports {self.alpha}") == b"OK\n"
-        self.late = claim(app, "c", "late", 7030)
+        reply = app.request("rust", f"DROP reports {self.alpha}")
+        if reply != b"OK\n":
+            raise UnconfirmedWrite("drop", reply)
+        self.late = claim(app, "c", "late", 7030, phase="cutoff")
 
     def quarantine(self, writer):
         # A formerly valid publisher may have withdrawn after this backup.
@@ -54,7 +69,7 @@ class Checks:
             assert app.request(lang, self.read) == b"ERR MISSING\n"
             assert app.request(lang, self.read, token=NEIGHBOR) == b"ERR MISSING\n"
             assert app.request(lang, "LOOKUP late") == b"ERR MISSING\n"
-        fresh = claim(app, "rust", "reports", 7040)
+        fresh = claim(app, "rust", "reports", 7040, phase="recovery")
         assert fresh not in (self.alpha, self.beta, self.late)
         for lang in LANGUAGES:
             assert app.request(lang, f"DROP reports {self.alpha}") == b"ERR STALE\n"
@@ -68,7 +83,9 @@ class Checks:
             )
             assert app.request(lang, self.read, token=NEIGHBOR) == b"ERR MISSING\n"
             assert app.request(lang, self.read).startswith(b"OK AT 127.0.0.1 7040 ")
-            assert app.request(lang, f"RENEW reports {fresh} 300000") == b"OK\n"
+            reply = app.request(lang, f"RENEW reports {fresh} 300000")
+            if reply != b"OK\n":
+                raise UnconfirmedWrite("renew", reply)
         self.fresh = fresh
 
     def on_standby(self, standby):
