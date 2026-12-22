@@ -16,7 +16,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from traffic import sessions
+from traffic import CounterError, route_counts, session_snapshot
 from workload import publish, read
 
 SECOND = 1_000_000_000
@@ -142,6 +142,8 @@ def classify(endpoint, token, action, deadline):
         return "errors"
     if time.monotonic_ns() > deadline:
         return "deadlines"
+    if reply == b"ERR NOROUTE\n":
+        return "no_route"
     if check(reply):
         return "ok"
     if reply in (b"ERR BUSY\n", b"ERR FULL\n"):
@@ -179,6 +181,7 @@ def summary(results):
                 "mismatches",
                 "deadlines",
                 "rejections",
+                "no_route",
                 "dropped",
             )
         },
@@ -276,17 +279,19 @@ def main():
         endpoint = Endpoint(opts.port, tls)
         with workload(endpoint, keys) as plan:
             if opts.proxy_metrics:
-                before = sessions(opts.proxy_metrics)
+                before = session_snapshot(opts.proxy_metrics)
             report = measure(opts, endpoint, keys, plan)
             if opts.proxy_metrics:
-                after = sessions(opts.proxy_metrics)
-                report["routed_sessions"] = {
-                    name: after[name] - before[name] for name in before
-                }
+                try:
+                    after = session_snapshot(opts.proxy_metrics)
+                except CounterError as error:
+                    report["metrics_error"] = f"final_{error.reason}"
+                else:
+                    report.update(route_counts(before, after, report["sent"]))
             print(json.dumps(report, sort_keys=True), flush=True)
     except (ValueError, OSError, RuntimeError, AssertionError) as exc:
         parser.error(str(exc))
-    return int(report["ok"] != report["attempted"])
+    return int(report["ok"] != report["attempted"] or "metrics_error" in report)
 
 
 if __name__ == "__main__":

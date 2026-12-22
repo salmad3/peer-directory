@@ -2,18 +2,20 @@
 
 import json
 import os
+import re
 import signal
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from types import SimpleNamespace
 
 from lab import database, wait_for
 from scenario import SCHEMA
-from stack import LANGUAGES, LIMIT, ROOT, Stack
+from stack import LANGUAGES, LIMIT, ROOT, Stack, stop
 from support import NEIGHBOR, TOKEN
-from traffic import sessions
+from traffic import session_snapshot, sessions
 
 sys.path.insert(0, str(ROOT))
 from edge import proxy
@@ -103,10 +105,50 @@ def write():
     return "CLAIM delayed 192.0.2.1 7100 600000", b""
 
 
-def committed(app, token):
-    return app.request("proxy", "LOOKUP delayed", token=token).startswith(
-        b"OK AT 192.0.2.1 7100 "
-    )
+def reply_category(reply):
+    return {
+        b"ERR MISSING\n": "missing",
+        b"ERR NOROUTE\n": "no_route",
+        b"ERR IO\n": "backend_io",
+        b"ERR BUSY\n": "busy",
+        b"": "empty_reply",
+    }.get(reply, "unexpected")
+
+
+def check_stalled_replies(pending):
+    # These calls go straight to each server. No proxy can refuse them.
+    failures = Counter()
+    for i, future in enumerate(pending):
+        lang = LANGUAGES[i % len(LANGUAGES)]
+        try:
+            reply = future.result()
+        except OSError:
+            failures[(lang, "transport")] += 1
+            continue
+        if re.fullmatch(rb"OK LEASE [0-9a-f]{32}\n", reply):
+            failures[(lang, "acknowledged")] += 1
+        elif reply != b"ERR IO\n":
+            failures[(lang, reply_category(reply))] += 1
+    if failures:
+        raise AssertionError(f"expected ERR IO during replay pause {dict(failures)}")
+
+
+def verify_stalled_writes(app, tokens):
+    # A failed read and a missing mutation require different investigations.
+    # Query every tenant exactly once and never include keys or arbitrary replies.
+    command = "LOOKUP delayed"
+    failures = Counter()
+    for token in tokens:
+        try:
+            reply = app.request("proxy", command, token=token)
+        except OSError:
+            failures["transport"] += 1
+            continue
+        if re.fullmatch(rb"OK AT 192\.0\.2\.1 7100 [1-9][0-9]*\n", reply):
+            continue
+        failures[reply_category(reply)] += 1
+    if failures:
+        raise AssertionError(f"stalled write verification failed {dict(failures)}")
 
 
 def stalled_writes(lab, active, survivor):
@@ -118,7 +160,7 @@ def stalled_writes(lab, active, survivor):
         pending = [
             pool.submit(
                 (active, survivor)[i % 2].request,
-                LANGUAGES[i % 3],
+                LANGUAGES[i % len(LANGUAGES)],
                 *write(),
                 token=token,
             )
@@ -138,8 +180,11 @@ def stalled_writes(lab, active, survivor):
             waits = max(waits, waiting)
             assert used < 96 and all_down(active) and all_down(survivor)
             time.sleep(0.5)
-        assert waits >= len(tokens)
-        assert all(f.result() == b"ERR IO\n" for f in pending)
+        check_stalled_replies(pending)
+        if waits < len(tokens):
+            raise AssertionError(
+                f"only {waits} replication waiters during replay pause"
+            )
     return tokens, peak, waits
 
 
@@ -153,12 +198,46 @@ def check(lab, first, second):
     )
     client = connect(first, second, owner)
     before = sessions(survivor.traffic)
-    # NGINX still accepts TLS while HAProxy has no routes. The monitor
-    # alone is frozen. A read can safely cross after an empty reply.
+    # A live process can still be unresponsive. Probe it directly without
+    # changing the proxy counters or stopping any application.
+    active.refusal.send_signal(signal.SIGSTOP)
+    try:
+        try:
+            active.check_refusal()
+        except TimeoutError:
+            pass
+        else:
+            raise AssertionError("frozen refusal listener passed its probe")
+    finally:
+        active.refusal.send_signal(signal.SIGCONT)
+    active.check_refusal()
+
+    # A frozen monitor takes every application route out of rotation.
+    # The independent refusal listener can still answer over TLS.
     active.monitor.send_signal(signal.SIGSTOP)
     try:
         wait_for(lambda: all_down(active), "frozen monitor still routable", 8)
         assert survivor.all_routed()
+        initial = session_snapshot(active.traffic)[1]
+        denied = connect(first, second, owner)
+        command = "CLAIM unavailable 192.0.2.10 7100 600000"
+        try:
+            denied._request(command)
+        except ServerError as exc:
+            assert exc.code == "NOROUTE" and not getattr(exc, "outcome_unknown", False)
+        else:
+            raise AssertionError("write appeared to succeed without a route")
+        assert denied.attempts == [first.port] and sessions(survivor.traffic) == before
+        missing(lambda: client.lookup("unavailable"))
+        assert client.attempts == [first.port, second.port]
+        after = session_snapshot(active.traffic)[1]
+        assert after == {**initial, "refusal": initial["refusal"] + 2}
+        assert sum(sessions(survivor.traffic).values()) == sum(before.values()) + 1
+
+        # If the refusal process is also lost, silence is still ambiguous.
+        stop(active.refusal)
+        before = sessions(survivor.traffic)
+        client = connect(first, second, owner)
         uncertain = connect(first, second, owner)
         try:
             uncertain.drop("absent", "d" * 32)
@@ -172,6 +251,7 @@ def check(lab, first, second):
         missing(lambda: read_missing(client))
         assert client.attempts == [first.port, second.port]
         assert sum(sessions(survivor.traffic).values()) == sum(before.values()) + 1
+        active.start_refusal()
     finally:
         active.monitor.send_signal(signal.SIGCONT)
     wait_for(active.all_routed, "first ingress did not recover")
@@ -192,17 +272,23 @@ def check(lab, first, second):
     before = sessions(survivor.traffic)
     # Every reply was uncertain. Resolve each operation on the original
     # writer after the link heals, without issuing the mutation again.
-    assert all(committed(active, token) for token in tokens)
+    verify_stalled_writes(active, tokens)
     result = handoff(lab, first, second, owner, neighbor)
     after = sessions(survivor.traffic)
     assert all(after[k] > before[k] for k in LANGUAGES)
     assert all(
         p.poll() is not None
-        for p in (active.proxy, active.monitor, *active.backends.values())
+        for p in (
+            active.proxy,
+            active.monitor,
+            active.refusal,
+            *active.backends.values(),
+        )
     )
     return {
         "service": SCHEMA,
         "monitor_failover": True,
+        "explicit_route_refusal": True,
         "ambiguous_write_retried": False,
         "sampled_peak_stalled_sessions": peak_sessions,
         "sampled_peak_waiters": waits,
