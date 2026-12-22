@@ -98,8 +98,10 @@ missed starts across both clients.
 
 In trial 7 the directory recovered all 10,000 tenant generations and
 cleared the old leases. The file backup failed for an unknown reason.
-In trial 8 the directory client received 50 empty replies. The traces
-cannot tell us which lease changes committed.
+In trial 8 the directory client received 50 empty replies.
+[Fault tests](docs/replication-waits.md#where-the-replies-went) reproduced the symptom when all routes closed. The logs cannot
+establish which writes committed. A complete `ERR NOROUTE` now
+identifies a command that never reached an application server.
 
 Performance across independent hosts remains unverified. The separate
 [writer loss test](docs/under-load.md#abrupt-writer-loss-during-traffic)
