@@ -29,9 +29,10 @@ can use whatever remains.
 
 If a connection fails before sending, the client can send any command
 through the second proxy. Once it starts a write, it allows the full
-remaining budget for acknowledgment and never replays it. A lost
-`LOOKUP` reply permits one retry. A complete server error or malformed
-header stops the operation.
+remaining budget for acknowledgment and never replays it. The client
+can repeat a `LOOKUP` once after a lost reply or an explicit
+`ERR NOROUTE` from the proxy. Other server errors and malformed headers
+stop the operation.
 
 The client prefers the other route on its next command after a transport
 failure on the first. A new CLI invocation starts with `--host`.

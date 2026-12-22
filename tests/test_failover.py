@@ -36,7 +36,10 @@ def connection(reply):
     raw = MagicMock()
     sock = raw.__enter__.return_value
     sock.send.side_effect = len
-    sock.recv.return_value = reply
+    if reply == b"ERR NOROUTE\n":
+        sock.recv.side_effect = [reply, b""]
+    else:
+        sock.recv.return_value = reply
     return raw
 
 
@@ -263,6 +266,59 @@ class Failover(unittest.TestCase):
                 self.assertRaises(error),
             ):
                 client._request(READ)
+            connect.assert_called_once()
+
+    def test_route_refusal_moves_reads_but_never_replays_writes(self):
+        client = self.client(1, 2)
+        with patch.object(
+            client,
+            "_connect",
+            side_effect=[connection(b"ERR NOROUTE\n"), connection(REPLY)],
+        ) as connect:
+            client._request(READ)
+            self.assertEqual([c.args[0][1] for c in connect.call_args_list], [1, 2])
+
+        for command in MUTATIONS:
+            client = self.client(1, 2)
+            with (
+                self.subTest(command=command),
+                patch.object(
+                    client, "_connect", return_value=connection(b"ERR NOROUTE\n")
+                ) as connect,
+                self.assertRaisesRegex(ServerError, "NOROUTE") as caught,
+            ):
+                client._request(command)
+            self.assertFalse(getattr(caught.exception, "outcome_unknown", False))
+            connect.assert_called_once()
+
+    def test_next_command_prefers_the_other_route_after_a_refused_write(self):
+        client = self.client(1, 2)
+        with patch.object(
+            client,
+            "_connect",
+            side_effect=[connection(b"ERR NOROUTE\n"), connection(b"ERR BUSY\n")],
+        ) as connect:
+            with self.assertRaisesRegex(ServerError, "NOROUTE"):
+                client._request(MUTATIONS[0])
+            connect.assert_called_once()
+            with self.assertRaisesRegex(ServerError, "BUSY"):
+                client._request(MUTATIONS[1])
+            self.assertEqual(
+                [call.args[0][1] for call in connect.call_args_list], [1, 2]
+            )
+
+    def test_malformed_route_refusal_never_proves_a_write_was_refused(self):
+        for chunks in ([b"ERR NOROUTE\nextra"], [b"ERR NOROUTE\n", b"x"]):
+            client = self.client(1, 2)
+            raw = connection(b"")
+            raw.__enter__.return_value.recv.side_effect = chunks
+            with (
+                self.subTest(chunks=chunks),
+                patch.object(client, "_connect", return_value=raw) as connect,
+                self.assertRaises(ProtocolError) as caught,
+            ):
+                client._request(MUTATIONS[0])
+            self.assertTrue(getattr(caught.exception, "outcome_unknown", False))
             connect.assert_called_once()
 
     def test_early_rejection_wins_over_a_broken_pipe(self):
